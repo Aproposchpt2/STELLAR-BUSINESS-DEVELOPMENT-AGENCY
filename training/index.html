@@ -1,0 +1,984 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Copy of sales.stellaruc.com/training (Aproposchpt2/STELLAR-SALES-SPECIALIST, training/). The partner
+     APIs are proxied to the sales site in netlify.toml, so sign-ups and referrals land in the same place.
+     Update both copies together. -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Become a STELLAR Marketing Partner | STELLAR Intelligent Software Developers</title>
+<meta name="theme-color" content="#050505">
+<meta name="description" content="Earn $1,000 for every business you connect. Find businesses that miss calls, log them, and Jeff closes the deal. No selling, no cost, no experience.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;700&family=Syncopate:wght@400&display=swap">
+<style>
+/* Layout: sticky admin panel (20%) + scrolling center panel (80%); features open in a right-side drawer, and the next feature is highlighted when it closes */
+:root{
+  --bg:#050505; --surface:#0d0c0a; --raised:#14120d; --ink:#F7F4EC; --muted:#c9c2b0; --line:#C8A84B44;
+  --accent:#E4C878; --signal:#C8A84B; --good:#7fcf9d; --bad:#ff8a73; --soft:#1a1710;
+  --display:"Cormorant Garamond",Georgia,serif;
+  --body:"DM Sans",ui-sans-serif,system-ui,sans-serif;
+  --mono:"Syncopate","DM Sans",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body)}
+a{color:var(--accent)}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--signal);outline-offset:2px}
+[hidden]{display:none!important}
+.app{display:grid;grid-template-columns:minmax(230px,20%) minmax(0,80%);min-height:100vh}
+
+/* Admin panel */
+.admin{position:sticky;top:0;height:100vh;overflow:auto;background:var(--surface);border-right:1px solid var(--line);padding:24px 18px 24px max(18px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:6px}
+.brand{text-decoration:none;color:inherit;display:block;margin-bottom:4px}
+.brand b{display:block;font:500 26px/1 var(--display);letter-spacing:.1em}
+.brand small{display:block;font:400 8px var(--mono);color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-top:4px}
+.admin h4{font:400 9px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:18px 0 4px}
+.nav a{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;padding:10px;border-radius:10px;color:var(--ink);text-decoration:none;line-height:1.3;border:1px solid transparent}
+.nav a:hover{background:var(--soft)}
+.nav a.on{background:var(--soft);border-color:var(--line)}
+.nav .k{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--signal);color:var(--accent);font:600 15px var(--display)}
+.nav a.on .k{background:var(--signal);color:#050505}
+.nav b{display:block;font-weight:700;font-size:15px}
+.nav small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.nav .sub{display:block;font:400 8px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--signal);margin-bottom:2px}
+.demo{margin-top:auto;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.demo b{display:block;font:500 20px var(--display);color:var(--accent);letter-spacing:.02em}
+.backlink{font-size:13px;color:var(--accent);text-decoration:none;border-bottom:1px solid var(--line);align-self:flex-start}
+
+/* Center panel */
+main{padding:40px clamp(16px,4vw,56px) 96px;min-width:0}
+.col{max-width:880px;margin:0 auto}
+.eyebrow{font:400 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--signal)}
+h1{font:500 clamp(38px,5vw,60px)/1.05 var(--display);margin:8px 0 14px;text-wrap:balance}
+h2{font:500 clamp(28px,3.4vw,36px)/1.12 var(--display);color:var(--accent);margin:40px 0 10px;text-wrap:balance}
+h3{font:500 23px/1.25 var(--display);margin:20px 0 6px}
+.lede{font-size:19px;color:var(--muted);max-width:64ch}
+p,li{max-width:68ch}
+.btn{display:inline-block;background:var(--signal);color:#050505;border:1px solid var(--signal);padding:12px 20px;font-weight:700;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--accent);border-color:var(--line)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
+.callout{background:var(--soft);border-left:3px solid var(--accent);padding:14px 18px;margin:18px 0}
+.callout.warn{border-left-color:var(--bad)}
+.fine{font-size:13px;color:var(--muted)}
+.payonce{font-size:18px;margin:0 0 6px}
+.price{margin:10px 0 0;font:600 20px var(--display);color:var(--accent)}
+.pricebox{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:12px 0}
+.pricebox div{background:var(--surface);border:1px solid var(--accent);padding:16px}
+.pricebox small{display:block;font:400 9px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.pricebox b{display:block;font:500 44px/1.05 var(--display);color:var(--accent)}
+.pricebox span{font-size:14px;color:var(--muted)}
+.topline{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;border:1px solid var(--line);background:var(--surface);padding:10px 14px;margin-bottom:24px;font-size:14px}
+.topline b{font:500 20px var(--display);color:var(--accent)}
+.reset{background:none;border:0;padding:0;color:var(--muted);font-size:12px;text-decoration:underline;align-self:flex-start;margin-top:10px}
+
+.hero{border:1px solid var(--line);padding:clamp(24px,5vw,52px);background:radial-gradient(120% 80% at 100% 0%,#1d180b 0%,var(--bg) 60%)}
+.hero h1{font-size:clamp(42px,6.4vw,76px)}
+.hero h1 .l1{display:block;color:var(--accent)}
+.pay{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:6px 0 14px}
+.pay b{font:500 clamp(60px,10vw,108px)/1 var(--display);color:var(--accent)}
+.pay span{font-size:18px;color:var(--muted)}
+
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.stat{background:var(--surface);border:1px solid var(--line);padding:16px}
+.stat b{display:block;font:500 44px/1 var(--display);color:var(--accent)}
+.stat span{font-size:14px;color:var(--muted)}
+.earn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.earn div{background:var(--surface);border:1px solid var(--line);padding:20px;text-align:center}
+.earn small{display:block;font:400 9px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.earn b{display:block;font:500 clamp(40px,5vw,60px)/1.05 var(--display);color:var(--accent);margin:6px 0 2px}
+.earn span{font-size:14px;color:var(--muted)}
+.does{padding-left:20px}.does li{margin:8px 0}
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:12px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start}
+.steps li::before{content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--signal);color:#050505;display:grid;place-items:center;font:700 15px var(--display)}
+.timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0;padding:0;list-style:none}
+.timeline li{background:var(--surface);border:1px solid var(--line);padding:14px;font-size:15px}
+.timeline b{display:block;font:500 19px/1.2 var(--display);color:var(--accent);margin-bottom:4px}
+
+/* Feature rows */
+.band{display:flex;align-items:center;gap:12px;margin:34px 0 10px}
+.band h2{margin:0}
+.band .line{flex:1;height:1px;background:var(--line)}
+.mode{display:inline-block;font:400 9px var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border:1px solid var(--line);color:var(--accent)}
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);padding:14px 16px;color:var(--ink);transition:border-color .2s,background .2s}
+.row:hover{border-color:var(--accent)}
+.row .n{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--signal);color:var(--accent);font:500 18px var(--display)}
+.row b{display:block;font:600 20px/1.2 var(--display);letter-spacing:.02em}
+.row small{display:block;color:var(--muted);font-size:14px}
+.row .st{font:400 8px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.row.done .n{background:var(--good);border-color:var(--good);color:#050505}
+.row.done .st{color:var(--good)}
+.row.miss .st{color:var(--bad)}
+.row.next{border-color:var(--accent);background:var(--raised);box-shadow:0 0 0 1px var(--accent) inset;animation:glow 1.6s ease-in-out 3}
+.row.next .st{color:var(--accent)}
+@keyframes glow{50%{box-shadow:0 0 0 1px var(--accent) inset,0 0 24px #E4C87855}}
+.prog{height:6px;background:var(--soft);overflow:hidden;margin:6px 0 0}
+.prog i{display:block;height:100%;background:var(--accent);width:0;transition:width .4s}
+.endcta{border:1px solid var(--accent);background:var(--raised);padding:22px;margin:24px 0;display:grid;gap:10px;justify-items:start}
+.endcta h3{margin:0}
+
+/* ROI */
+.roi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.roi label{display:grid;gap:4px;font-size:14px;color:var(--muted)}
+.roi input{font:500 17px var(--body);padding:9px 10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);width:100%}
+.result{border:2px solid var(--accent);padding:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;font-variant-numeric:tabular-nums}
+.result b{display:block;font:600 30px/1.1 var(--display);color:var(--accent)}
+.result span{font-size:14px;color:var(--muted)}
+
+/* Tips */
+.post{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);padding:14px 16px;margin:10px 0;display:grid;gap:10px;justify-items:start}
+.post .txt{white-space:pre-wrap}
+.copy{font:600 13px var(--body);border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:4px 12px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);padding:16px}
+.card h3{margin-top:0}
+
+/* Drawer */
+.scrim{position:fixed;inset:0;background:#000a;opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(560px,100%);background:var(--surface);border-left:1px solid var(--accent);z-index:21;transform:translateX(102%);transition:transform .3s ease;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dhead{display:flex;justify-content:space-between;align-items:start;gap:12px;padding:22px 22px 14px;border-bottom:1px solid var(--line)}
+.dhead h2{margin:4px 0 0;font-size:32px}
+.x{background:none;border:1px solid var(--line);color:var(--accent);width:40px;height:40px;font-size:22px;line-height:1;flex:none}
+.dbody{padding:6px 22px 22px;overflow:auto;flex:1}
+.dbody h3{font:400 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--signal);margin:22px 0 6px}
+.dbody ul{padding-left:20px;margin:6px 0}
+.dbody li{margin:4px 0}
+.money{background:linear-gradient(180deg,#1f1a0c,var(--soft));border:1px solid var(--accent);padding:14px 16px;margin-top:8px}
+.money p{margin:6px 0}
+.say{border-left:3px solid var(--accent);padding:8px 14px;font-style:italic;color:var(--muted);margin:8px 0}
+.dfoot{padding:14px 22px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--line);margin:8px 0;cursor:pointer}
+.q label:hover{border-color:var(--accent)}
+.q input{margin-top:5px}
+.q label.right{border-color:var(--good);background:#0f1f15}
+.q label.wrong{border-color:var(--bad);background:#24110c}
+.fb{font-weight:700;margin-top:10px}
+.fb.ok{color:var(--good)} .fb.no{color:var(--bad)}
+
+
+/* Become a Partner form */
+.join{display:grid;gap:14px;max-width:760px}
+.join .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.join label{display:grid;gap:4px;font-size:15px;color:var(--muted)}
+.join input:not([type=checkbox]){font:500 17px var(--body);padding:10px 11px;border:1px solid var(--line);background:var(--surface);color:var(--ink);width:100%}
+.join input:focus{border-color:var(--accent)}
+.join .checks{border:1px solid var(--line);padding:10px 14px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.join .checks legend{font-size:15px;color:var(--muted);padding:0 6px}
+.join .checks label,.join .tick{display:flex;gap:10px;align-items:flex-start;color:var(--ink)}
+.join input[type=checkbox]{width:20px;height:20px;margin-top:3px;accent-color:var(--signal);flex:none}
+.join .tick{font-size:16px}
+.join #agreelabel{opacity:.5}.join #agreelabel.open{opacity:1}
+.join h3{margin:10px 0 0}
+.agreement{max-height:320px;overflow:auto;background:var(--surface);border:1px solid var(--accent);padding:6px 18px;font-size:15px;line-height:1.55}
+.agreement ol{padding-left:22px}.agreement li{margin:8px 0}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.join select,.join textarea{font:500 17px var(--body);padding:10px 11px;border:1px solid var(--line);background:var(--surface);color:var(--ink);width:100%}.join select:focus,.join textarea:focus{border-color:var(--accent)}.join h3{margin:18px 0 10px}.join .notes{display:block;margin:12px 0}.join textarea{resize:vertical}
+.formerr{color:var(--bad);font-weight:700;min-height:0}
+.formerr:empty{display:none}
+@media (max-width:900px){.join .fields{grid-template-columns:1fr}.agreement{max-height:260px}}
+
+/* benefit-first feature review */
+.dbody .benefit{font-size:17px;line-height:1.5;color:var(--ink);border-left:3px solid var(--accent);padding:4px 0 4px 14px;margin:6px 0 4px}
+.dbody .two.sc{margin:18px 0 6px}.dbody .two.sc .card{padding:14px 16px}.dbody .two.sc h4{margin:0 0 6px;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}.dbody .two.sc p{margin:0}
+.three-p{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 18px}.three-p .card{padding:16px}.three-p h3{margin:0 0 6px;color:var(--accent)}.three-p p{margin:0;font-size:15px}
+@media (max-width:900px){.three-p{grid-template-columns:1fr}}
+@media (max-width:900px){
+  .app{grid-template-columns:1fr}
+  .admin{position:sticky;top:0;z-index:10;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;padding:10px 16px;gap:8px;border-right:0;border-bottom:1px solid var(--line)}
+  .admin h4,.demo,.backlink,.nav small,.nav .sub{display:none}
+  .brand{margin:0 8px 0 0}.brand b{font-size:20px}.brand small{display:none}
+  .nav{display:flex;gap:6px;flex-wrap:wrap}
+  .nav a{grid-template-columns:24px auto;padding:6px 8px;gap:6px;align-items:center}
+  .nav .k{width:24px;height:24px;font-size:13px}
+  .nav b{font-size:13px}
+  .nav .full{display:none}
+  .stats,.earn,.timeline,.roi,.result,.two{grid-template-columns:1fr}
+  main{padding-top:24px}
+}
+@media (min-width:901px){.nav .short{display:none}}
+
+/* Simplified partner path */
+.paths .path{display:grid;gap:8px;align-content:start}.paths .path h3{margin:0;font:600 26px/1.15 var(--display);color:var(--accent)}.paths .steps{margin:4px 0 6px}.paths .btn{justify-self:start}
+.quick{padding-left:20px;font-size:18px}.quick li{margin:6px 0}
+.types{border:0;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.types legend{font-size:15px;color:var(--muted);margin-bottom:8px}
+.type,.join label.type{display:flex;gap:12px;align-items:flex-start;color:var(--ink);border:1px solid var(--line);background:var(--surface);padding:14px;cursor:pointer}.type:has(input:checked){border-color:var(--accent);background:var(--raised)}
+.type input,.join .type input{width:20px;height:20px;margin-top:4px;padding:0;accent-color:var(--signal);flex:none}.type b{display:block;font:600 20px/1.2 var(--display);color:var(--ink)}.type small{display:block;color:var(--muted);font-size:14px}
+.row.lead{cursor:default}.row.lead .st{font-size:9px;white-space:normal;text-align:right;max-width:150px}
+.row.lead.won .st,.row.lead.paid .st{color:var(--good)}.row.lead.hot .st,.row.lead.warm .st{color:var(--accent)}.row.lead.lost{opacity:.6}
+.steps4{display:flex;gap:4px;margin-top:6px}.steps4 i{display:block;height:4px;flex:1;max-width:48px;background:var(--soft)}.steps4 i.on{background:var(--accent)}
+@media (max-width:900px){.types{grid-template-columns:1fr}.row.lead{grid-template-columns:36px minmax(0,1fr)}.row.lead .st{grid-column:2;text-align:left;max-width:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="admin" aria-label="Admin panel">
+    <a class="brand" href="#/"><b>STELLAR</b><small>Marketing Partner Academy</small></a>
+    <a class="backlink" href="/">← Back to Stellar Business Development Agency</a>
+    <h4>Start here</h4>
+    <nav class="nav" id="nav-start">
+      <a href="#/" data-r="home"><span class="k">$</span><span><b><span class="full">Earn $1,000</span><span class="short">Home</span></b><small>Two ways, three steps each</small></span></a>
+      <a href="#/join" data-r="join"><span class="k">✓</span><span><b><span class="full">Become a Partner</span><span class="short">Join</span></b><small>Two minutes, free</small></span></a>
+      <a href="/training/dashboard/" data-r="dash"><span class="k">☎</span><span><b><span class="full">My Calling Dashboard</span><span class="short">Dashboard</span></b><small>Your daily list of businesses to call</small></span></a>
+      <a href="#/tips" data-r="tips"><span class="k">★</span><span><b><span class="full">Tips</span><span class="short">Tips</span></b><small>Voicemail Hunt and Friends in Business</small></span></a>
+      <a href="#/refer" data-r="refer"><span class="k">+</span><span><b><span class="full">Log a Lead</span><span class="short">Log</span></b><small>Claim it first</small></span></a>
+      <a href="#/mine" data-r="mine"><span class="k">≡</span><span><b><span class="full">My Leads</span><span class="short">Mine</span></b><small>Where each one stands</small></span></a>
+    </nav>
+    <h4>Know the products (optional)</h4>
+    <nav class="nav" id="nav-learn">
+      <a href="#/a" data-r="a"><span class="k">A</span><span><b><span class="full">STELLAR Custom-Designed Business System</span><span class="short">System</span></b><small id="pa">0 of 12 reviewed</small></span></a>
+      <a href="#/b" data-r="b"><span class="k">B</span><span><b><span class="full">STELLAR Personal Assistant</span><span class="short">Assistant</span></b><small id="pb">0 of 7 reviewed</small></span></a>
+    </nav>
+    <button class="reset" id="reset" type="button">Reset my progress</button>
+    <div class="demo">Demo line, the only number you give out<b>(702) 710-2622</b>Stellar Heating &amp; Air, a demo HVAC company</div>
+  </aside>
+  <main id="main" tabindex="-1"><div class="col" id="view"></div></main>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dtitle" hidden>
+  <div class="dhead"><div><div class="eyebrow" id="deyebrow"></div><h2 id="dtitle"></h2></div><button class="x" id="dclose" aria-label="Close">×</button></div>
+  <div class="dbody" id="dbody"></div>
+  <div class="dfoot" id="dfoot"></div>
+</aside>
+
+<script src="/training/partner-agreement.js?v=2026-11-29.3"></script>
+<script>
+const DEMO = "(702) 710-2622";
+
+
+/* ---------- Product A: STELLAR Custom-Designed Business System ---------- */
+const A = [
+ {id:"intake", group:"Base features", name:"INTAKE", tag:"Every call answered, so no customer is lost to voicemail", benefit:"Every caller is answered, helped and booked, 24 hours a day, so the business stops losing customers it already paid to attract.", simple:"The business keeps its phone number. STELLAR builds the agent, loads the business's answers and tests it. The owner just makes a few test calls and says yes.", control:"The owner chooses when INTAKE answers (all the time, after hours or when the line is busy), what it says, and who gets transferred straight to them.",
+  what:["A voice agent that answers the business's phone in a natural, human-sounding voice, 24 hours a day, 7 days a week.","Built around each business: its services, hours, prices, policies and most common questions. It is not a generic bot.","Speaks English and Spanish, and switches on its own when the caller speaks Spanish.","Takes the caller's name, callback number and what they need, plus any questions the business wants asked.","Books appointments and offers real callback times when the owner can't talk.","Whisper transfer: the owner privately hears who is calling and why, then presses 1 to take the call.","Screens unknown callers by asking for a name and reason, so robocalls (automated junk calls) never get through.","Texts the owner a summary of every call and logs every caller into the system."],
+  problem:"About 28% of calls to businesses go unanswered (CallRail, 2025). Only 15% of those callers leave a voicemail, and 69% of missed calls get no callback within 48 hours (Quo, 2026). Those callers go to the next company on Google.",
+  money:["A receptionist covers about 40 of the 168 hours in a week. INTAKE covers all 168, including nights, weekends and lunch.","In the example shop, 28% of 300 calls is 84 missed calls a month. If half are real customers and 30% would have booked, that is about 12 jobs, or roughly <b>$5,670 a month in revenue at risk</b>.","A STELLAR system is custom-designed to win back calls like these."],
+  say:"How many calls did you miss last week? Each one is a customer you already paid to attract. INTAKE answers every one of them.",
+  q:["What is the main benefit of INTAKE to the business?", ["It replaces the owner’s cell phone plan", "Every call is answered and booked, so customers aren’t lost to voicemail", "It sends marketing texts to strangers"], 1]},
+ {id:"admin", group:"Base features", name:"Admin Dashboard", tag:"The owner sees the whole business at a glance", benefit:"The owner finally sees what the phone is worth: every call, lead, booking and follow-up on one screen, so no money leaks out unnoticed.", simple:"Nothing to install and nothing to type. It fills itself in from every call and opens in a web browser on a phone or computer.", control:"Only the owner has this full view. They can see what every caller wanted and what the team did about it.",
+  what:["One screen that shows call volume, new leads, appointments, follow-ups due and team activity.","Shows every call with a summary, so the owner knows what each caller wanted without listening to recordings.","Shows which leads turned into booked work and which are still open."],
+  problem:"Most owners have no idea how many calls they get, how many they miss, or which leads were never followed up. Without numbers, money leaks out quietly.",
+  money:["The owner sees exactly which calls became paying jobs, so they can see the system paying for itself.","Open leads and overdue follow-ups are visible, so fewer deals slip away. In the example shop, saving even two forgotten leads a month is about $900.","Better decisions about staffing and hours, based on when calls actually come in."],
+  say:"Right now, can you tell me how many calls you got last month and how many turned into jobs? The Admin Dashboard tells you in one glance.",
+  q:["What does the Admin Dashboard give the owner?", ["A payroll and tax system", "One view of calls, leads, bookings and team activity", "A social media scheduler"], 1]},
+ {id:"workspace", group:"Base features", name:"Agents Work Space", tag:"Staff call back faster, with nothing forgotten", benefit:"The team works from one to-do list of real customers, each with a summary, so callbacks happen fast and no job slips away.", simple:"Each lead opens with the call summary already written. Staff click, call, add a note and set the next date. No sorting voicemails.", control:"The owner sees who worked each lead and what happened, so everyone is accountable.",
+  what:["The screen for the business's staff: a list of leads (people who may become customers), callbacks and tasks to work.","Each lead opens with the caller's full history and the AI's call summary, so staff never start cold.","Staff add notes, update status and set the next follow-up, and it all flows back to the owner's view."],
+  problem:"When leads live on sticky notes, in someone's head or in a voicemail box, callbacks are slow or never happen, and customers move on.",
+  money:["Faster callbacks win more jobs. Every lead is on a list with a due date instead of getting lost.","Staff spend their time on real customers, not on sorting voicemails and spam.","Accountability: the owner can see who worked which lead and what happened."],
+  say:"Your team gets a to-do list of real customers, each with a summary of what they need. Nothing falls through the cracks.",
+  q:["What is the business benefit of the Agents Work Space?", ["Staff call leads back faster and nothing is forgotten", "Customers can log in and change prices", "STELLAR employees work the leads"], 0]},
+ {id:"sms", group:"System capabilities", name:"SMS", tag:"The owner knows about every call within seconds", benefit:"The owner can act on a hot lead within minutes, from anywhere, and customers get confirmations that cut no-shows.", simple:"Texts arrive on the phone the owner already carries. There is no app to learn.", control:"The owner decides whether to call back now or later; the summary tells them who it is and what they need.",
+  what:["SMS simply means text messages.","The owner gets a text summary of every call: who called, what they need and how to reach them.","Customers can get text confirmations and follow-ups.","Texts are sent through a system that is registered with and approved by the phone companies."],
+  problem:"Owners miss important calls because they are on a job, and customers forget appointments or wonder whether anyone got their message.",
+  money:["The owner can act on a hot lead within minutes, from anywhere, without checking voicemail.","Confirmations reduce no-shows, which protects booked revenue.","Most people read a text quickly, so follow-ups get answered."],
+  say:"You'll get a text the moment someone calls, with exactly what they need. You decide whether to call back now or later.",
+  q:["Why do text summaries matter to the owner?", ["They can act on a hot lead within minutes, from anywhere", "They replace the need to ever call customers", "They advertise the business to strangers"], 0]},
+ {id:"email", group:"System capabilities", name:"EMAIL", tag:"A written record of every customer request", benefit:"Every request is written down and searchable, so nothing promised to a customer is ever forgotten.", simple:"It arrives in the inbox automatically. Forward it to the right person in one tap.", control:"The owner keeps a complete paper trail of what customers asked for.",
+  what:["Call details and lead information can be sent by email as well as text.","A written record the owner and staff can search and forward."],
+  problem:"Details get lost when they only live in someone's memory or a phone's call log.",
+  money:["A searchable paper trail of every customer request, so nothing promised is forgotten.","Easy to forward a lead to the right person on the team."],
+  say:"Every call is written down for you, by text and by email.",
+  q:["What does email give the business?", ["A searchable written record of customer requests", "A replacement for the phone line", "A way to send spam"], 0]},
+ {id:"calendar", group:"System capabilities", name:"CALENDAR", tag:"Open slots filled and callbacks kept, even after hours", benefit:"Open time slots get filled, even at night and on weekends, and every promised callback is on the calendar.", simple:"The agent only offers times that are actually open, so there is no double-booking to clean up.", control:"The owner sets the hours and booking rules. Connections to other calendar software are scoped by Jeff, case by case. Never promise one.",
+  what:["The system keeps a calendar of booked appointments and promised callbacks.","The agent only offers times that are actually open.","Connections to a business's existing calendar or scheduling software are scoped by Jeff, case by case. Never promise one."],
+  problem:"Double bookings, forgotten callbacks and phone tag waste time and lose customers.",
+  money:["Every open slot can be filled, even after hours, because the agent books into real open times.","Callbacks are on the calendar, so promises to customers are kept."],
+  say:"Customers can book a real time with you at 10 PM on a Sunday, and it's waiting on your calendar in the morning.",
+  q:["A prospect asks if it connects to their scheduling software. What do you say?", ["Yes, it works with everything", "Specific connections are scoped by Jeff, so let me bring him in", "No, never"], 1]},
+ {id:"scheduling", group:"System capabilities", name:"SCHEDULING", tag:"Callers hang up with an appointment, not a promise", benefit:"The customer is booked on the first call, before they shop around, so more calls become paying jobs.", simple:"Booking happens during the call. Nobody on the team has to call back to set it up.", control:"The owner decides which services can be booked, when, and for how long.",
+  what:["The agent books appointments during the call, 24/7.","When the owner can't talk, the caller gets a real callback time instead of \"someone will call you\"."],
+  problem:"Callers who can't book right away often call a competitor who can.",
+  money:["Booking during the first call captures the customer before they shop around.","After-hours and weekend calls turn into booked jobs instead of voicemails."],
+  say:"The caller hangs up with an appointment, not a promise.",
+  q:["What is the benefit of booking during the first call?", ["The customer is captured before they call a competitor", "The owner never has to do the job", "Prices go up automatically"], 0]},
+ {id:"crm", group:"System capabilities", name:"CRM", tag:"A customer list that builds itself", benefit:"The business finally owns a customer list for repeat work, referrals and reviews, without anyone typing it.", simple:"Every caller is saved automatically during the call: name, number, what they needed and every contact since.", control:"The customer list belongs to the business. The owner decides how it’s used.",
+  what:["CRM stands for customer relationship management. In plain terms, it is the business's customer list.","Every caller is saved automatically: name, number, what they called about and every interaction since.","No typing. The agent creates and updates the record during the call."],
+  problem:"Most small businesses have no customer list at all, so they can't follow up, win back old customers or ask for reviews.",
+  money:["A growing customer list the owner can use for repeat business and referrals.","Returning customers are recognized, which builds loyalty and repeat revenue."],
+  say:"You'll finally have a customer list that builds itself every time the phone rings.",
+  q:["How does the customer list (CRM) get built?", ["The owner types it in at night", "The agent saves every caller automatically", "It’s bought from a list broker"], 1]},
+ {id:"leads", group:"System capabilities", name:"LEAD MANAGEMENT SYSTEM", tag:"Jobs the business already earned stop slipping away", benefit:"Every possible job has a next step and a date, so more callers turn into paying customers.", simple:"Leads are created and updated automatically. Staff just follow the next step on the list.", control:"The owner sees where every possible job stands: new, contacted or booked.",
+  what:["A lead is a person who called and might become a paying customer.","Every new caller becomes a lead with a status, a next follow-up date and tasks.","Leads move from new, to contacted, to booked, so the owner sees where every possible job stands."],
+  problem:"Leads that aren't tracked go cold. Most deals need more than one touch, and without reminders the second touch never happens.",
+  money:["More leads turn into jobs because every one has a next step and a date.","In the example shop, closing just 10% more of its leads is worth thousands a month."],
+  say:"Every lead gets a next step and a date, so you stop losing jobs you already earned.",
+  q:["What does every lead get, and why does it matter?", ["A next step and a date, so fewer jobs slip away", "A discount code for the customer", "Nothing until the owner adds it"], 0]},
+ {id:"c360", group:"System capabilities", name:"CUSTOMER 360", tag:"Repeat customers greeted by name", benefit:"Repeat customers are greeted by name and feel remembered, which wins repeat business and referrals, and staff handle calls faster.", simple:"Every call, note and appointment lands on one page per customer automatically.", control:"The owner and team see the whole customer story before they pick up the phone.",
+  what:["One page per customer with every call, note, appointment and task.","The agent recognizes a returning caller's number and greets them by name: \u201cHi Maria, thanks for calling again.\u201d","The agent reads it before answering, so it picks up where the last call left off."],
+  problem:"Customers hate repeating themselves, and staff waste time hunting for history.",
+  money:["Returning customers feel known, which wins repeat business and referrals.","Staff handle each call faster with the full history in front of them."],
+  say:"When a repeat customer calls, the agent greets them by name, like your best office manager would. It already knows who they are and what they needed last time.",
+  q:["Why does Customer 360 matter to the business?", ["Returning callers feel known, which wins repeat business", "It checks every caller’s credit score", "It deletes old customers"], 0]},
+ {id:"mobility", group:"System capabilities", name:"REMOTE ACCESS MOBILITY", tag:"The business fits in the owner’s pocket", benefit:"The owner can run the business from a job site, the road or home, so leads get answered fast wherever they are.", simple:"It works in the web browser the owner already has, on a phone, tablet or computer. No software to install.", control:"The owner sees and decides from anywhere, without needing to be at a desk.",
+  what:["The dashboards (the screens the owner and staff look at) open in a web browser like Safari or Chrome, so the owner and staff can use them on a phone, tablet or computer.","Call summaries arrive by text, so the owner stays informed from a job site, the road or home."],
+  problem:"Owners are rarely at a desk. If the system only works at the office, it doesn't get used.",
+  money:["The owner can act on a lead from anywhere, which means faster responses and more booked work.","Staff can work leads remotely, so the business doesn't need a front desk to stay responsive."],
+  say:"Under a car, on a roof or on vacation, your business is in your pocket.",
+  q:["How does the owner reach the system away from the office?", ["Only from the office computer", "Through a web browser on any device, plus text summaries", "By mailing a paper form"], 1]},
+ {id:"access", group:"System capabilities", name:"OWNER ACCESS CONTROL", tag:"The owner stays in charge of every decision", benefit:"The owner keeps full control of their customers, their data and how calls are handled, so handing over the phones never feels risky.", simple:"The owner just says what they want changed. STELLAR makes the change for them.", control:"The owner decides who goes straight through (family, key clients, VIPs), the business hours, the transfer rules and what the agent says.",
+  what:["The owner has the Admin Dashboard view of everything. Staff work in the Agents Work Space.","The owner decides who goes straight through (family, key clients, VIPs), business hours, transfer rules and what the agent says. Stellar makes those changes for them."],
+  problem:"Owners worry about losing control when they hand their phones to a system or to staff.",
+  money:["The owner keeps control of the customer relationship and the data, which protects the business's most valuable asset.","VIP customers always get straight through, so important accounts are never put at risk."],
+  say:"You stay in charge. You decide who gets straight through, and you see everything.",
+  q:["Who decides who goes straight through to the owner?", ["The caller", "The owner", "STELLAR’s staff"], 1]}
+];
+
+/* ---------- Product B: STELLAR Personal Assistant ---------- */
+const B = [
+ {id:"screen", group:"What it does", name:"CALL SCREENING", tag:"Hours back every week from spam and interruptions", benefit:"The owner gets hours back every week, because spam, robocalls and sales pitches never reach them.", simple:"It works automatically on every unknown caller. The owner doesn’t have to do anything.", control:"Unknown callers must give a name and reason first; the owner decides whether to take the call.",
+  what:["Unknown callers must give their name and reason before anything reaches the owner.","Robocalls (automated junk calls) and spam can't answer, so they never get through."],
+  problem:"For owners whose cell is the business line, spam and sales calls interrupt work all day.",
+  money:["Hours a week back from spam and interruptions. For an owner who bills $100 an hour, five saved hours a week is about $2,000 a month of time.","Focus stays on paying work."],
+  say:"Only real people with a real reason reach you.",
+  q:["What is the main benefit of call screening?", ["Hours back each week, because spam never reaches the owner", "Every unknown number is blocked forever", "Callers pay a fee to get through"], 0]},
+ {id:"vip", group:"What it does", name:"CONTACTS GO STRAIGHT THROUGH", tag:"The people who matter always get straight through", benefit:"Family, key clients and VIPs always reach the owner instantly, so important relationships are never put at risk.", simple:"Anyone in the owner’s contacts rings straight through. Nothing to set up for each person.", control:"The owner decides who counts as a VIP, just by who is in their contacts.",
+  what:["People in the owner's contacts ring straight to the owner's cell with no screening.","Family, key clients and VIPs are never slowed down."],
+  problem:"Screening tools often annoy the people who matter most.",
+  money:["Key clients always reach the owner, which protects the biggest accounts."],
+  say:"The people you care about get straight through, every time.",
+  q:["What happens when someone in the owner’s contacts calls?", ["They are screened like everyone else", "They ring straight through", "They go to voicemail"], 1]},
+ {id:"whisper", group:"What it does", name:"WHISPER TRANSFER", tag:"Know who’s calling before you answer", benefit:"The owner only takes the calls worth taking, in the moment, without missing real opportunities.", simple:"One key press: 1 to talk, 2 to take a message.", control:"The owner hears who is calling and why, privately, then decides.",
+  what:["The owner privately hears who is calling and why.","Press 1 to talk, 2 to take a message."],
+  problem:"Picking up blind means sales pitches and bad timing.",
+  money:["The owner only takes the calls worth taking, in the moment, without missing real opportunities."],
+  say:"You hear who it is and why before you say a word.",
+  q:["What does the owner gain from whisper transfer?", ["They decide whether to take each call before saying a word", "Callers hear the owner’s private notes", "Every call goes to voicemail"], 0]},
+ {id:"callbacks", group:"What it does", name:"BOOKED CALLBACKS", tag:"No more phone tag, no more cold leads", benefit:"Every callback happens on time, so opportunities don’t go cold and callers feel respected.", simple:"Callers pick a real time slot. Ten minutes before, the owner gets a reminder and can text CALL to connect.", control:"The owner’s available times decide what callers can book.",
+  what:["Callers get a real time slot for a callback.","Ten minutes before, the owner gets a reminder and can text CALL to connect."],
+  problem:"Phone tag loses deals and wastes time on both sides.",
+  money:["Every callback happens on time, so opportunities don't go cold."],
+  say:"Callers get a real appointment for your callback, and you get a reminder.",
+  q:["What does the owner get ten minutes before a booked callback?", ["A reminder, with the option to text CALL to connect", "An invoice for the call", "Nothing at all"], 0]},
+ {id:"memory", group:"What it does", name:"CALLER MEMORY", tag:"Every caller feels remembered", benefit:"Callers feel known, which builds trust and repeat business, even when the owner can’t remember every conversation.", simple:"Every call is logged automatically, with the owner’s notes kept alongside.", control:"The owner’s notes about each caller shape how the assistant treats them.",
+  what:["The assistant knows each caller's history and the owner's notes, and logs every call."],
+  problem:"Owners can't remember every conversation, and callers notice.",
+  money:["Callers feel known, which builds trust and repeat business."],
+  say:"It remembers who called, what they wanted, and what you said about them.",
+  q:["What does caller memory do for the owner?", ["Keeps each caller’s history and notes, so callers feel known", "Forgets every call after a day", "Records only spam calls"], 0]},
+ {id:"brief", group:"What it does", name:"MORNING BRIEFING", tag:"The day planned before 8 AM", benefit:"The owner starts each day knowing exactly who they owe and what’s on, so nothing owed to a customer is forgotten.", simple:"It arrives on its own, weekdays at 7:30 AM, by text, email and a phone call.", control:"The briefing covers the owner’s own agenda, callbacks, follow-ups and new messages.",
+  what:["Weekdays at 7:30 AM by text, email and a phone call.","Covers the agenda, callbacks owed, follow-ups and new messages."],
+  problem:"Owners start the day reacting instead of planning.",
+  money:["Nothing owed to a customer is forgotten, and the day starts on the highest-value work."],
+  say:"Every morning you get a briefing of exactly who you owe and what's on today.",
+  q:["When does the morning briefing arrive?", ["Weekdays at 7:30 AM", "At midnight", "Only on Sundays"], 0]},
+ {id:"owner", group:"What it does", name:"OWNER MODE", tag:"An assistant that takes orders by voice", benefit:"Small tasks get done by voice, so the owner spends their time on paying work instead of errands.", simple:"The owner calls, says the private passphrase and asks. It texts a recap when it’s done.", control:"Only the owner, with their private passphrase, can give it orders.",
+  what:["With a private password phrase, the owner can ask the assistant to read the agenda, book appointments, text people and place errand calls.","It texts a recap of what it did."],
+  problem:"Small tasks eat the owner's day.",
+  money:["Errands and scheduling done by voice, so the owner spends time on revenue."],
+  say:"Tell it what you need done, and it texts you when it's handled.",
+  q:["What does owner mode need before it takes orders?", ["A private passphrase from the owner", "Nothing at all", "A credit card number"], 0]}
+];
+
+/* ---------- Marketing Tips ---------- */
+const TIP_GROUPS = [
+ ["hunt","The Voicemail Hunt","Find businesses that are losing calls tonight. Jeff makes the callback."],
+ ["friends","Friends in Business","The people who already trust you. Your fastest $1,000."],
+ ["say","What to Say","Short words that open doors."],
+ ["social","Social Media","Let your network come to you."],
+ ["grow","Get Paid and Grow","Log it, track it, multiply it."]
+];
+const TIPS = [
+ {id:"hunt-how", group:"hunt", name:"HOW THE VOICEMAIL HUNT WORKS", tag:"Start here: the whole job in 4 moves", body:`
+  <ol class="steps"><li><div><b>Call after hours.</b> After 6 PM, or on a weekend, call a local service business from your own phone.</div></li><li><div><b>Let it ring.</b> Voicemail, an answering machine or a full mailbox means you found one. Their customers are hitting that same voicemail tonight.</div></li><li><div><b>Hang up.</b> Don't leave a message.</div></li><li><div><b>Log it.</b> Open <a href="#/refer">Log a Lead</a>, choose "I got their voicemail" and enter the business name and number. Jeff makes the callback.</div></li></ol>
+  <div class="callout">That's it. No selling, no pitch, no awkward calls. You find the problem; Jeff brings the fix.</div>`},
+ {id:"hunt-callback", group:"hunt", name:"THE NEXT-DAY CALLBACK", tag:"The honest opener that uses the real call", body:`
+  <p>The day after a voicemail find, Jeff calls the business during business hours. He opens with the real call that went unanswered:</p>
+  <div class="post"><div class="txt">"Hi, this is Jeff with STELLAR. I called your business last night at 7 and got voicemail. If that had been a customer with an emergency, they'd probably have called the next company on Google. That's the problem I fix. Can I show you in five minutes?"</div><button class="copy">Copy</button></div>
+  <ol class="steps"><li><div><b>Use the real time.</b> Say the day and time of the call that went to voicemail. Your log note gives it.</div></li><li><div><b>Name the cost.</b> A customer with an emergency calls the next company on Google.</div></li><li><div><b>Ask for five minutes.</b> Only a demo. No price on this call.</div></li></ol>
+  <div class="callout"><b>Never pretend to be a customer.</b> Don't say "I needed a plumber and went somewhere else." If the owner finds out it was made up, the trust is gone on the first call. The true story is just as strong.</div>`},
+ {id:"hunt-where", group:"hunt", name:"WHERE TO FIND BUSINESSES TO CALL", tag:"Ten minutes gives you a list of 25", body:`
+  <ul><li><b>Google Maps:</b> search "plumber near me", "AC repair", "roofer" and work down the list.</li><li><b>Yelp, Nextdoor and Angi:</b> every listing has a phone number.</li><li><b>Trucks and vans:</b> the number painted on the side of a work truck at a red light.</li><li><b>Yard signs and door hangers</b> in your neighborhood.</li><li><b>Your own fridge magnets and old invoices.</b></li></ul>
+  <p>Write each name and number in your phone's notes, then start dialing.</p>`},
+ {id:"hunt-best", group:"hunt", name:"THE BEST BUSINESSES TO HUNT", tag:"Emergencies don't wait for business hours", body:`
+  <p>Go after businesses whose customers call in a hurry. A missed call there is a lost job.</p>
+  <ul><li>HVAC and AC repair</li><li>Plumbers and drain cleaning</li><li>Electricians</li><li>Roofers and water damage restoration</li><li>Garage doors, locksmiths and towing</li><li>Auto repair shops</li><li>Pest control</li><li>Dentists, veterinarians and law offices</li><li>Property management companies</li></ul>`},
+ {id:"hunt-time", group:"hunt", name:"THE BEST TIMES TO CALL", tag:"When the phone goes unanswered", body:`
+  <ul><li><b>Weeknights, 6 to 9 PM in the business's time zone.</b> The office is closed, but customers are home and noticing problems. Calling Las Vegas from Florida? That's 9 PM to midnight your time. Your dashboard shows each business's local time and tags the closed ones green.</li><li><b>Saturday afternoons and Sundays.</b></li><li><b>Holidays.</b> Thanksgiving week, when a furnace quits, is gold.</li><li><b>Lunch hour, noon to 1 PM.</b> If a small shop goes to voicemail at lunch, that counts too.</li></ul>`},
+ {id:"hunt-247", group:"hunt", name:"THE \"24/7\" GOLD TEST", tag:"The strongest find there is", body:`
+  <p>Look for ads, websites and trucks that say <b>"24/7 Emergency Service."</b> Call one at 9 PM. If voicemail answers, the business is promising something it isn't delivering.</p>
+  <p>Add a note when you log it: <i>"Advertises 24/7, went to voicemail at 9:10 PM."</i> Jeff opens his call with that.</p>`},
+ {id:"hunt-routine", group:"hunt", name:"THE 20-MINUTE NIGHTLY ROUTINE", tag:"Small daily habit, steady pipeline", body:`
+  <ol class="steps"><li><div>Pick one trade for tonight, such as plumbers.</div></li><li><div>Make a list of 10 from Google Maps.</div></li><li><div>Call all 10. Most calls take under a minute.</div></li><li><div>Log every voicemail right away. The first partner to log a business gets the credit.</div></li><li><div>Check <a href="#/mine">My Leads</a> to see where your finds stand.</div></li></ol>
+  <p>10 calls a night, 5 nights a week, is 200 calls a month. Most of the finds come from that volume.</p>`},
+ {id:"hunt-rules", group:"hunt", name:"HUNT RULES", tag:"Keep it clean and keep your credit", body:`
+  <ul><li>Dial by hand, from your own phone. No auto-dialers, robocalls or apps that call for you.</li><li>Don't text or email businesses you found this way. Jeff makes the first contact.</li><li>Don't leave messages, and don't pretend to be a customer.</li><li>If a person answers, be honest: "Sorry to bother you, I'll call back during business hours." Then hang up and move on.</li><li>Only call public business phone numbers.</li><li>You can log up to 25 voicemail finds a day.</li></ul>`},
+
+ {id:"friends", group:"friends", name:"MAKE YOUR LIST OF 25", tag:"Who you already know is worth more than you think", body:`
+  <p>Your first deals usually come from people who already know you. Start here.</p>
+  <ol class="steps"><li><div><b>Write 25 names.</b> Scroll your phone contacts and friends lists for anyone who owns or runs a business, or works at one.</div></li><li><div><b>Add who they know.</b> Your cousin at a law office, a neighbor who manages apartments.</div></li><li><div><b>Circle the best 10</b> whose phones ring with paying work.</div></li></ol>
+  <div class="post"><div class="txt">Hey [Name], quick favor. I've become a STELLAR Marketing Partner. We help local businesses turn missed calls into booked jobs, 24/7, and the owner stays in control of how it works. Do you know any business owners who are always swamped on the phone? I'd appreciate an intro.</div><button class="copy">Copy</button></div>
+  <div class="callout">Send one personal message at a time from your own phone. Never mass-text a list.</div>`},
+ {id:"friends-who", group:"friends", name:"WHO COUNTS AS \"IN BUSINESS\"", tag:"Wider than you think", body:`
+  <ul><li>Owners, managers and office managers</li><li>The spouse of a business owner</li><li>Your barber, mechanic, dentist, landlord and insurance agent</li><li>Church members, neighbors and parents from your kid's team who run something</li><li>Former coworkers who went out on their own</li><li>The contractor who worked on your house</li><li>Anyone who answers phones for a living. They feel the pain first.</li></ul>`},
+ {id:"friends-question", group:"friends", name:"ASK THE QUESTION, NOT THE PITCH", tag:"One question does the work", body:`
+  <p>Don't explain STELLAR. Ask this, then listen:</p>
+  <div class="post"><div class="txt">"Quick question: what happens to your calls when you're on a job or after you close?"</div><button class="copy">Copy</button></div>
+  <p>If they say "voicemail," "I miss a lot" or "I call them back later," you've found the pain. Say: <i>"I know a company that fixes exactly that. Mind if Jeff gives you a quick call?"</i></p>`},
+ {id:"friends-demo", group:"friends", name:"THE DEMO CHALLENGE", tag:"People love giving their opinion", body:`
+  <div class="post"><div class="txt">Hey [Name], can I get your honest opinion on something? Call ${DEMO} and pretend you're a customer trying to book an appointment. Tell me what you think. Takes 2 minutes.</div><button class="copy">Copy</button></div>
+  <p>Once they've heard it, ask: <i>"Could your business use something like that?"</i> If yes, ask if Jeff can call, then log it.</p>`},
+ {id:"owners", group:"friends", name:"PLACES YOU ALREADY DO BUSINESS", tag:"You're their customer, so they'll listen", body:`
+  <p>Your mechanic, barber, dentist, contractor, the restaurant you go to every week. You're already their customer, so they'll listen.</p>
+  <h3>In person</h3><ol class="steps"><li><div>Go at a slow time: mid-morning or mid-afternoon.</div></li><li><div>"Quick question: when you're busy with a customer, what happens to the phone?"</div></li><li><div>"Let me show you something. Call this like you're a customer." Hand them your phone on speaker with ${DEMO} dialed.</div></li><li><div>"If something like that caught your missed calls and booked them, without you hiring anyone or learning new software, would it help?"</div></li><li><div>"Mind if our founder, Jeff, gives you a quick call to show you how it would work for your business?"</div></li></ol>
+  <h3>By text</h3>
+  <div class="post"><div class="txt">Hey [Name], hope business is good! I've partnered with STELLAR. They make sure every call to a business gets answered and booked, 24/7, in English and Spanish, and the owner decides how it all works. Try the demo: ${DEMO}. Would love your honest opinion. Got 10 minutes this week?</div><button class="copy">Copy</button></div>
+  <h3>Follow up, then stop</h3><p>Same day: thank-you with the demo line. Day 3: "Did you get to call the demo?" Day 7: ask if Jeff can call. Day 14: last friendly touch. If they say stop, stop.</p>`},
+ {id:"friends-provider", group:"friends", name:"WHEN A TECH COMES TO YOUR HOUSE", tag:"The plumber in your kitchen is a lead", body:`
+  <p>The next time an HVAC tech, plumber or electrician is at your home, ask while they work:</p>
+  <div class="post"><div class="txt">"Does your office ever miss calls while you're out on jobs like this?"</div><button class="copy">Copy</button></div>
+  <p>Ask for the owner's name. If they're the owner, give them the demo line and ask if Jeff can call.</p>`},
+ {id:"friends-office", group:"friends", name:"THE OFFICE MANAGER ROUTE", tag:"Win the person who answers the phone", body:`
+  <p>Office managers and front-desk staff feel every missed call. They're juggling customers in front of them while the phone rings.</p>
+  <div class="post"><div class="txt">"It must be crazy keeping up with the phone and the front desk. Have you ever heard of a system that answers and books the calls you can't get to?"</div><button class="copy">Copy</button></div>
+  <p>Get them on your side and they'll bring it to the owner.</p>`},
+ {id:"friends-events", group:"friends", name:"GATHERINGS AND EVENTS", tag:"Holidays, BBQs, church and kids' games", body:`
+  <p>When someone asks "What are you up to?", have one easy line ready:</p>
+  <div class="post"><div class="txt">"I'm helping local businesses make sure every call gets answered, even at 2 AM. Know anyone whose phone never stops ringing?"</div><button class="copy">Copy</button></div>
+  <p>Don't pitch at the party. Get the name and number, then follow up the next day.</p>`},
+ {id:"friends-intro", group:"friends", name:"ASK FOR INTRODUCTIONS", tag:"Everyone knows three business owners", body:`
+  <div class="post"><div class="txt">Hey [Name], who do you know that owns a business and is always swamped on the phone? I've partnered with a company that answers and books their missed calls 24/7. I'd appreciate an intro.</div><button class="copy">Copy</button></div>
+  <p>An introduction from a friend lands much better than a call from a stranger.</p>`},
+ {id:"friends-linkedin", group:"friends", name:"FORMER COWORKERS AND LINKEDIN", tag:"Old connections, new businesses", body:`
+  <p>Look through LinkedIn and Facebook for people who now say "Owner" or "Founder." Send one personal note, never a mass message:</p>
+  <div class="post"><div class="txt">Hey [Name], saw you're running [business] now. Congrats! Curious: how do you handle calls when you're tied up? I work with a company that makes sure none get missed. Happy to share if it's useful.</div><button class="copy">Copy</button></div>`},
+ {id:"friends-notnow", group:"friends", name:"WHEN THEY SAY \"NOT RIGHT NOW\"", tag:"Turn a no into a name", body:`
+  <ul><li>Thank them, then ask: <i>"Who do you know who might need it?"</i></li><li>Set a reminder on your phone to check back in 30 days. Busy season changes everything.</li><li>Never argue. A friendly "no" today is often a "yes" after a bad weekend of missed calls.</li></ul>`},
+ {id:"friends-fast", group:"friends", name:"GOT A YES? LOG IT FAST", tag:"The first partner to log wins", body:`
+  <p>The moment an owner says "Sure, have Jeff call me," open <a href="#/refer">Log a Lead</a>, choose "Someone I know" and log it. The first partner to log a business gets the credit for 90 days.</p>
+  <p>Then tell the owner: <i>"Jeff will call you within a day."</i></p>`},
+
+ {id:"benefit", group:"say", name:"LEAD WITH THE BENEFIT", tag:"What to say in every conversation", body:`
+  <p>Owners don’t buy features. They buy what the features do for their business. Every conversation should leave the owner believing three things:</p>
+  <ol class="steps"><li><div><b>More customers.</b> Every call gets answered and booked, day or night, so calls that used to go to voicemail become paying jobs.</div></li><li><div><b>It’s simple, and it’s theirs.</b> They keep their number. STELLAR custom-designs, builds and maintains it around their business. They just read a text and make a call.</div></li><li><div><b>They stay in control.</b> They decide when it answers, what it says and who gets straight through, and they see every call.</div></li></ol>
+  <h3>The conversation, in four steps</h3>
+  <ol class="steps"><li><div><b>Ask about their phone.</b> "When you’re busy with a customer, what happens to the calls?" Then listen. Let them tell you what missed calls cost them.</div></li><li><div><b>Say the benefit in their words.</b> "So the calls you miss at lunch are customers going to someone else. STELLAR answers those and books them."</div></li><li><div><b>Let the demo prove it.</b> Have them call ${DEMO} and book an appointment like a customer would.</div></li><li><div><b>Hand off to Jeff.</b> "Jeff can show you exactly how it would work for your business. Mind if he gives you a quick call?" Then log it.</div></li></ol>
+  <h3>When they push back</h3>
+  <div class="post"><div class="txt">"I don’t want a robot talking to my customers." → "You decide exactly what it says and who gets put straight through to you. It sounds natural, and you hear every call’s summary."</div></div>
+  <div class="post"><div class="txt">"I don’t have time to set something up." → "That’s the point. STELLAR builds and tests it for you. You keep your number; you just make a couple of test calls."</div></div>
+  <div class="post"><div class="txt">"I can get an AI answering service for $50 a month." → "Those are generic: built for everyone, so they sound like no one. STELLAR is custom-designed for your business. It starts with a Design Session about your business and is designed in accordance with your User Specification Requirements, so it answers like your best employee. And you get a 7-day free trial after Launch: if it isn't right, you get your setup fee back."</div></div>
+  <div class="post"><div class="txt">"It sounds expensive." → "How many calls did you miss last week? If even a few of those were jobs, it pays for itself. Jeff will run the numbers with your figures."</div></div>
+  <div class="post"><div class="txt">"I answer my own calls." → "You picked up, so you clearly don't miss many. What happens when you're on a roof, driving, or in front of a client? STELLAR screens your calls first, so you only pick up the ones worth your time, and the rest get booked for you. It gives you your time back."</div><button class="copy">Copy</button></div>
+  <h3>When they already have an answering service</h3>
+  <p>Most HVAC and plumbing companies already pay a live answering service for after-hours calls. That’s good news: they already believe in 24/7 coverage. You aren’t selling coverage. You’re showing them an upgrade.</p>
+  <p><b>Where answering services fall short:</b></p>
+  <ul><li><b>They take messages; they don’t book.</b> The customer waits for a callback, and in an emergency they keep dialing until another company answers.</li><li><b>They don’t know the business.</b> They can’t tell a no-heat emergency from a quote request, or answer simple questions.</li><li><b>They get slow when it’s busy.</b> Callers wait on hold, or hang up, on the nights that matter most.</li><li><b>The owner gets a pile of messages,</b> not booked jobs on the calendar.</li></ul>
+  <p><b>Ask, then listen:</b></p>
+  <ol class="steps"><li><div>"When your service takes a call at 2 AM, does the job get booked, or does someone call the customer back in the morning?"</div></li><li><div>"How many of those messages actually turn into jobs?"</div></li><li><div>"Do you know how many callers hang up before the service picks up?"</div></li></ol>
+  <div class="post"><div class="txt">"We already have an answering service." → "That makes sense. You already know after-hours calls matter. STELLAR answers on the first ring, knows your business, sorts the emergency from the routine call, books the job and alerts your on-call tech. Your customer gets help now instead of a callback. Want to hear the difference? Call ${DEMO} like a customer with no heat."</div><button class="copy">Copy</button></div>
+  <div class="callout">Never knock their answering service or its people. Ask your questions, let the owner see the gap, then hand off to Jeff. Don’t compare prices: the setup fee and the launch offer are the only numbers you share.</div>
+  <div class="callout">You don’t need to explain the technology. If they ask something technical or about price details, that’s Jeff’s part: “Jeff can walk you through that.”</div>`},
+ {id:"say-oneliner", group:"say", name:"YOUR ONE-LINER", tag:"Memorize this", body:`
+  <div class="post"><div class="txt">"I help local businesses make sure every call gets answered and booked, even at 2 AM."</div><button class="copy">Copy</button></div>
+  <p>Say it the same way every time. If they lean in, ask what happens to their calls.</p>`},
+ {id:"say-never", group:"say", name:"WHAT NEVER TO SAY", tag:"Leave these to Jeff", body:`
+  <ul><li>Prices, discounts or deals. Jeff covers pricing.</li><li>Promises about results or dates</li><li>Technical details. "Jeff can walk you through that" always works.</li><li>"Robot" or "AI that replaces your staff." Say "a system that answers and books your missed calls."</li></ul>`},
+
+ {id:"social", group:"social", name:"SOCIAL MEDIA", tag:"Your own Facebook, Instagram, LinkedIn and TikTok", body:`
+  <h3>Set up</h3><ul><li>Add a line to your bio: "STELLAR Marketing Partner · Helping local businesses never miss a call."</li><li>Put the demo line, ${DEMO}, in your bio or a pinned post.</li><li><b>Always say you're a STELLAR partner</b> in posts about STELLAR (for example #StellarPartner). It's the law, and it builds trust.</li><li>Post 2 to 3 times a week and mix in personal posts.</li></ul>
+  <h3>Ready to post</h3>
+  <div class="post"><div class="txt">Some news! I've become a STELLAR Marketing Partner. About 1 in 4 calls to small businesses never gets answered, and most of those callers just call the next company. STELLAR fixes that: every call answered and booked, 24/7, in English and Spanish. The owner keeps their number, STELLAR sets it all up, and the owner decides how it works. If you own a business (or know someone who does), call the demo and hear it: ${DEMO}. #StellarPartner</div><button class="copy">Copy</button></div>
+  <div class="post"><div class="txt">Who do you know in [city] whose phone never stops ringing? Auto shops, roofers, HVAC, law offices, salons... I'm helping local businesses turn missed calls into booked jobs, without adding staff or learning new software. Tag them or send me a message! (I'm a STELLAR Marketing Partner.)</div><button class="copy">Copy</button></div>
+  <div class="post"><div class="txt">VIDEO (20 to 30 sec): "Watch what happens when you call this AC company after hours." Call ${DEMO} on speaker and book an AC repair. Then: "It answered, helped me and booked me, at 9 PM. Every missed call is a lost customer. If you own a business in [city], message me." #StellarPartner</div><button class="copy">Copy</button></div>
+  <div class="callout warn">Don't send the same message to strangers in bulk, spam group pages, or make a page that looks like STELLAR's official account. Use only the facts in this training.</div>`},
+
+ {id:"handoff", group:"grow", name:"HOW YOU GET PAID", tag:"Log it. Jeff does the rest.", body:`
+  <ol class="steps"><li><div><b>You log the lead</b> on <a href="#/refer">Log a Lead</a>. It's date-stamped and yours for the credit period.</div></li><li><div><b>Jeff calls them.</b> He handles everything: the callback, pricing, the agreement, the Design Session and Launch.</div></li><li><div><b>They go live.</b> Usually within 7 days of signing.</div></li><li><div><b>$1,000 by bank transfer</b> the Friday after their 7-day free trial ends.</div></li></ol>
+  <p>Track every lead anytime on <a href="#/mine">My Leads</a>.</p>
+  <div class="callout warn">Never quote prices other than the ones in this training, promise discounts, or promise connections to other software. Jeff handles all of that.</div>`},
+ {id:"team", group:"grow", name:"BUILD YOUR OWN TEAM (OPTIONAL)", tag:"Teach the Voicemail Hunt to others", body:`
+  <p>Building a team is optional. You can earn $1,000 per client on your own.</p>
+  <ul><li><b>Your team works under you.</b> Team members log the businesses they bring in under your name.</li><li><b>STELLAR pays you $1,000</b> for every client you or your team brings in.</li><li><b>You decide how to pay your team</b> and pay them yourself. Put your terms in writing.</li></ul>
+  <div class="post"><div class="txt">Hey [Name], I'm a STELLAR Marketing Partner and I'm building a small team in [city]. STELLAR helps small businesses turn missed calls into booked jobs. The training is free: sales.stellaruc.com/training. If you help find businesses, I'll pay you [your terms]. Want to hear how it works?</div><button class="copy">Copy</button></div>
+  <div class="callout warn">Never charge anyone to join your team, never promise them a set income, and pay them only from real customer deals.</div>`}
+];
+
+/* ---------- State ---------- */
+const KEY="stellar-partner-v1";
+let S={};
+try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+S.rev=S.rev||{}; S.pass=S.pass||{}; S.mode=S.mode||{};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const PRODUCTS={a:{list:A,title:"STELLAR Custom-Designed Business System",next:"#/b",nextLabel:"Review next product: Personal Assistant"},b:{list:B,title:"STELLAR Personal Assistant",next:"#/tips",nextLabel:"Next: Tips to find your $1,000"}};
+const $=s=>document.querySelector(s);
+const money=n=>"$"+Math.round(n).toLocaleString("en-US");
+
+function counts(){
+  for(const k of ["a","b"]){const L=PRODUCTS[k].list;const r=L.filter(f=>S.rev[f.id]).length,p=L.filter(f=>S.pass[f.id]).length;
+    $("#p"+k).textContent = S.mode[k]==="test"||p ? `${p} of ${L.length} test questions passed` : `${r} of ${L.length} reviewed`;}
+}
+
+/* ---------- Views ---------- */
+function home(){return `
+ <section class="hero">
+  <div class="eyebrow">STELLAR Marketing Partner</div>
+  <h1><span class="l1">Earn $1,000</span>for every business you connect</h1>
+  <p class="lede"><b>No selling. No cost. No experience.</b> You find the business. Jeff makes the call and closes the deal. You get paid.</p>
+  <div class="ctas"><a class="btn" href="#/join">Become a Partner (2 minutes)</a><a class="btn ghost" href="#/refer">Log a Lead</a></div>
+ </section>
+
+ <h2>Two ways to find your $1,000</h2>
+ <div class="two paths">
+  <div class="card path"><div class="eyebrow">Path 1</div><h3>The Voicemail Hunt</h3>
+   <ol class="steps"><li><div><b>Open your dashboard.</b> We give you a list of HVAC businesses to call every day.</div></li><li><div><b>After 6 PM, tap Call.</b> Voicemail answers? Tap <b>Lead</b>. A person answers? Tap <b>No lead</b>.</div></li><li><div><b>Green leads go to Jeff.</b> He makes the callback. Watch their status in your dashboard.</div></li></ol>
+   <div class="ctas" style="margin:4px 0 0"><a class="btn" href="/training/dashboard/">My Dashboard</a><a class="btn ghost" href="#/tips">Hunt tips</a></div></div>
+  <div class="card path"><div class="eyebrow">Path 2</div><h3>Friends in Business</h3>
+   <ol class="steps"><li><div><b>Ask someone you know</b> who runs a business: "What happens to your calls when you're busy?"</div></li><li><div><b>Have them call the demo</b>: ${DEMO}.</div></li><li><div><b>They say "have Jeff call me"?</b> Log it.</div></li></ol>
+   <a class="btn ghost" href="#/tips">Friends tips</a></div>
+ </div>
+
+ <h2>How you get paid</h2>
+ <ol class="timeline"><li><b>1. You log it</b>Takes one minute. The lead is yours.</li><li><b>2. Jeff closes</b>The callback, pricing, agreement: all Jeff.</li><li><b>3. They go live</b>Usually within 7 days.</li><li><b>4. You get $1,000</b>By bank transfer, the Friday after their 7-day free trial ends.</li></ol>
+ <div class="earn"><div><small>1 client a month</small><b>$12,000</b><span>a year</span></div><div><small>3 clients a month</small><b>$36,000</b><span>a year</span></div><div><small>5 clients a month</small><b>$60,000</b><span>a year</span></div></div>
+ <p class="fine">$1,000 per client on either STELLAR product, paid once per client after their setup payment clears, their system is live, and their 7-day free trial ends without a cancellation. Examples only. Earnings are not guaranteed and depend on the clients you connect.</p>
+
+ <div class="endcta"><h3>Start tonight</h3><p style="margin:0;color:var(--muted)">Sign up, open your dashboard after 6 PM, and work your list.</p><div class="ctas" style="margin:4px 0 0"><a class="btn" href="#/join">Become a Partner</a><a class="btn ghost" href="#/mine">My Leads</a></div></div>
+ <p class="fine">Want to know the products inside out? It's optional: <a href="#/a">Business System</a> · <a href="#/b">Personal Assistant</a></p>`}
+
+function role(){return `
+ <div class="eyebrow">The Partner Role</div>
+ <h1>What a STELLAR Marketing Partner does</h1>
+ <p class="lede">You open doors. STELLAR does the rest. Your job is to introduce business owners you know to STELLAR, show them the demo, and hand interested owners to Jeff.</p>
+ <div class="two">
+  <div class="card"><h3>You do</h3><ul><li>Ask owners what happens to calls when they’re busy</li><li>Show the benefit: have them call the demo line</li><li>Share STELLAR on your own social media</li><li>Log each lead and book a call with Jeff</li></ul></div>
+  <div class="card"><h3>STELLAR does</h3><ul><li>Pricing, agreement and closing</li><li>Building the custom system</li><li>Billing the customer</li><li>Setup, training and support</li></ul></div>
+ </div>
+ <p>No inventory, no collecting money, and no cost to join.</p>
+ <h2>Your real job: help owners see the benefit</h2>
+ <p>You don’t need to be technical. You need to help a business owner see three things, then let the demo and Jeff do the rest:</p>
+ <div class="three-p">
+  <div class="card"><h3>More customers</h3><p>Every call answered and booked, day or night.</p></div>
+  <div class="card"><h3>Simple</h3><p>They keep their number; STELLAR builds and runs it.</p></div>
+  <div class="card"><h3>In control</h3><p>They decide how it works and see every call.</p></div>
+ </div>
+ <p>The <a href="#/tips">Marketing Tips</a> start with exactly how to say this.</p>
+ <h2>What you're paid</h2>
+ <div class="pay"><b>$1,000</b><span>for every client, on either STELLAR product</span></div>
+ <p>Same pay for both products. A deal is closed when the business signs up for the Custom-Designed Business System or the Personal Assistant, its setup payment clears, its onboarding is complete (the system has Launched), and its 7-day free trial ends without a cancellation.</p>
+ <h2>When you're paid</h2>
+ <ol class="timeline"><li><b>1. You hand off</b>You log the lead and book the owner with Jeff.</li><li><b>2. Jeff closes</b>The business signs up and pays its setup fee.</li><li><b>3. Design &amp; Launch</b>Design Session, build, testing and Launch, usually within 7 days.</li><li><b>4. You're paid</b>$1,000 by bank transfer, the Friday after the client's 7-day free trial ends.</li></ol>
+ <h2>The numbers</h2>
+ <div class="earn">
+  <div><small>1 client a month</small><b>$1,000</b><span>per month</span></div>
+  <div><small>3 clients a month</small><b>$3,000</b><span>per month</span></div>
+  <div><small>5 clients a month</small><b>$5,000</b><span>per month</span></div>
+ </div>
+ <h2>Your year at a glance</h2>
+ <div class="earn">
+  <div><small>1 client a month</small><b>$12,000</b><span>per year</span></div>
+  <div><small>3 clients a month</small><b>$36,000</b><span>per year</span></div>
+  <div><small>5 clients a month</small><b>$60,000</b><span>per year</span></div>
+ </div>
+ <p class="fine">Examples at $1,000 per closed deal on either product, paid once per deal. Earnings are not guaranteed and depend on the deals you close.</p>
+ <div class="callout"><b>Want to go further?</b> You can build your own marketing team that you manage. See Marketing Tips.</div>
+ <div class="ctas"><a class="btn" href="#/join">Become a Partner</a><a class="btn ghost" href="#/a">Learn the STELLAR Custom-Designed Business System</a></div>`}
+
+function product(k){
+  const P=PRODUCTS[k],L=P.list,mode=S.mode[k]||"review";
+  const reviewed=L.filter(f=>S.rev[f.id]).length,passed=L.filter(f=>S.pass[f.id]).length;
+  const intro = k==="a" ? `
+   <div class="eyebrow">A · Lead product</div>
+   <h1>STELLAR Custom-Designed Business System</h1>
+   <p class="lede">Your job in every conversation: help the owner see three things. <b>More customers, less effort, full control.</b></p>
+   <div class="three-p">
+    <div class="card"><h3>More customers</h3><p>Every call is answered, helped and booked, day or night. Calls that used to go to voicemail become paying jobs.</p></div>
+    <div class="card"><h3>Simple</h3><p>The business keeps its number. STELLAR builds, tests and maintains everything. The owner just reads a text and makes a call.</p></div>
+    <div class="card"><h3>In control</h3><p>The owner decides when it answers, what it says and who gets straight through, and sees every call and lead.</p></div>
+   </div>
+   <p>Every feature below is explained the same way: the benefit to the business first, then how it works, why it’s simple, and how the owner stays in control. Lead with the benefit; the features are the proof.</p>
+   <h2>What it is</h2>
+   <p class="lede">The STELLAR Custom-Designed Business System is a virtual front desk that answers a business's phone around the clock. It greets callers by the business's name, answers their questions, books appointments and keeps track of every customer from the first call until the job is done.</p>
+   <p>Each system is built for one business. It knows that business's services, hours, policies and the questions its customers usually ask, so callers get the same answers they'd get from a trained employee.</p>
+   <div class="callout"><b>Custom-designed, never generic.</b> Off-the-shelf answering tools are built for everyone, so they sound like no one. Every STELLAR system starts with a Design Session about one business and is built around that business. That is the difference owners hear on the first call, and the reason it's worth more than a generic tool. Say it this way: <b>"The STELLAR Business System is designed in accordance with the owner's User Specification Requirements."</b></div>
+   <h2>What it does for the business</h2>
+   <ul class="does">
+    <li><b>Answers every call, day or night.</b> That includes weekends, holidays, after hours and times when the staff is busy. No caller gets voicemail or a busy signal.</li>
+    <li><b>Turns callers into customers.</b> It answers questions, explains services and books the appointment while the caller is still on the line.</li>
+    <li><b>Never loses track of a customer.</b> Every caller's name, number and request is saved. Follow-ups happen automatically, so no lead slips through the cracks.</li>
+    <li><b>Frees up the owner and staff.</b> Routine calls are handled for them, so the team can focus on the work in front of them instead of running to the phone.</li>
+    <li><b>Makes the business look professional.</b> Callers hear a friendly, consistent voice that sounds like a well-run company, every time.</li>
+    <li><b>Sends the owner a summary.</b> After each call, the owner sees who called, what they needed and what was booked.</li>
+   </ul>
+   <h2>How it's set up</h2>
+   <ol class="steps">
+    <li><div><b>Design Session.</b> A one-on-one session with the owner: services, hours, service area, pricing approach, common questions, and how they book and handle jobs.</div></li>
+    <li><div><b>Build the system.</b> We build the virtual front desk with the business's name, greeting, answers and booking rules.</div></li>
+    <li><div><b>Connect the phone.</b> The business keeps its current phone number. Calls are routed to STELLAR whenever the owner chooses: all the time, after hours, or when the line is busy.</div></li>
+    <li><div><b>Test and review.</b> The owner makes test calls and listens to how it sounds. We adjust anything that needs to change before it goes live.</div></li>
+    <li><div><b>Launch and fine-tune.</b> On Launch day the owner hears the finished system answer as their business. After Launch we keep refining the answers as new questions come up, so it gets better over time.</div></li>
+   </ol>
+   <h2>Who it's for</h2>
+   <p>It fits any business that depends on its phone ringing: auto shops, contractors, salons, medical and dental offices, property managers, law offices, restaurants and other service businesses. If missing a call means missing a customer, this system fits.</p>
+   <h2>Price</h2>
+   <div class="callout"><b>Business Design Studio Launch: $500 off the setup fee.</b> Setup is <b>$2,000</b> (regularly $2,500) for setup payments completed by December 31, 2026. Every client also gets a <b>7-day free trial</b> after Launch: if it isn't right for them, they cancel within 7 days, pay nothing for the month, and get their setup fee back in full.</div>
+   <div class="callout"><b>Monthly price: set in the Design Session.</b> STELLAR doesn't publish a monthly price. The setup fee starts the Design Session, and the monthly price is set in that Design Session, based on what the system will actually do for that business.</div>
+   <p class="fine">Never quote a monthly price or offer any other discount. If an owner asks what the monthly costs, say: <b>"It's set in your Design Session, around what your system will do. Jeff walks you through it on your call."</b> Additional agents are optional add-ons, each set in its own Design Session. Your $1,000 is the same however the system is designed. STELLAR bills the business directly; you never collect money.</p>
+   <p class="fine">Dollar examples in the features below use an auto shop with 300 calls a month, a $450 average job, and 30% of real callers booking a job.</p>` : `
+   <div class="eyebrow">B</div>
+   <h1>STELLAR Personal Assistant</h1>
+   <p class="lede">For the owner whose cell phone is the business line. <b>Only the calls you want, and a briefing every morning.</b></p>
+   <div class="three-p">
+    <div class="card"><h3>Time back</h3><p>Spam, robocalls and sales pitches never reach the owner. Real callers are screened, remembered and booked for a callback.</p></div>
+    <div class="card"><h3>Simple</h3><p>It answers the owner’s existing number. Nothing to install, nothing to learn: the owner presses 1 to talk or reads a text.</p></div>
+    <div class="card"><h3>In control</h3><p>Contacts ring straight through. The owner hears who’s calling and why before deciding, and only the owner can give it orders.</p></div>
+   </div>
+   <h2>What it is</h2>
+   <p>A personal assistant on the phone, built for one owner. It answers when the owner can’t, screens unknown callers, puts family and key clients straight through, books callbacks, and starts every weekday with a briefing of who the owner owes and what’s on.</p>
+   <h2>Who it’s for</h2>
+   <p>Solo owners and small-business owners whose own cell phone is the business line: contractors, realtors, consultants, attorneys, coaches and anyone who loses work time to calls.</p>
+   <h2>How it's set up</h2>
+   <ol class="steps"><li><div><b>Design Session.</b> One-on-one with the owner: who gets straight through, who gets screened, how messages and callbacks work, and what goes in the morning briefing.</div></li><li><div><b>Launch.</b> STELLAR builds and tests it with the owner, and the owner hears it answer as their assistant, usually within 7 days.</div></li></ol>
+   <h2>Price</h2>
+   <div class="callout"><b>Business Design Studio Launch: $500 off the setup fee.</b> Setup is <b>$2,000</b> (regularly $2,500) for setup payments completed by December 31, 2026. Every client also gets a <b>7-day free trial</b> after Launch: if it isn't right for them, they cancel within 7 days, pay nothing for the month, and get their setup fee back in full.</div>
+   <div class="callout"><b>Monthly price: set in the Design Session.</b> The setup fee starts the Design Session, and the monthly price is set in the owner's Design Session.</div>
+   <p class="fine">The Personal Assistant is one dedicated agent for one owner. Never quote a monthly price or offer any other discount; if asked about the monthly, say: <b>"It's set in your Design Session, around what your system will do. Jeff walks you through it on your call."</b> Jeff gives every Personal Assistant demo. STELLAR bills the business directly; you never collect money.</p>`;
+  const groups=[...new Set(L.map(f=>f.group))];
+  const rows=groups.map(g=>`<div class="band"><h2>${g}</h2><span class="line"></span></div><div class="rows">`+
+    L.map((f,i)=>f.group!==g?"":`<button class="row" data-i="${i}" id="row-${f.id}"><span class="n">${i+1}</span><span><b>${f.name}</b><small>${f.tag}</small></span><span class="st"></span></button>`).join("")+`</div>`).join("");
+  const roi = k==="a" ? `
+   <h2>Run the profit math with the owner</h2>
+   <p>Use the owner's own numbers. Change any box.</p>
+   <div class="roi">
+    <label>Calls per month<input id="r-calls" type="number" min="0" value="300"></label>
+    <label>Share unanswered (%)<input id="r-miss" type="number" min="0" max="100" value="28"></label>
+    <label>Share that are real customers (%)<input id="r-real" type="number" min="0" max="100" value="50"></label>
+    <label>Share of real callers who book (%)<input id="r-close" type="number" min="0" max="100" value="30"></label>
+    <label>Average job value ($)<input id="r-job" type="number" min="0" value="450"></label>
+   </div>
+   <div class="result" id="roi-out"></div>
+   <p class="fine">This is revenue at risk, not a return or profit. It assumes nothing about how much of it the system will win back. Never call it guaranteed revenue.</p>` : "";
+  const end = mode==="review"
+    ? `<div class="endcta"><h3>${reviewed===L.length?"You've reviewed every feature.":"Ready to test your knowledge?"}</h3><p style="margin:0;color:var(--muted)">${reviewed?`You can answer the question for any feature you've reviewed. ${reviewed} of ${L.length} reviewed.`:"Review a feature above, then test yourself on it."}</p><button class="btn" id="totest" ${reviewed?"":"disabled"}>Ready to test your knowledge</button></div>`
+    : (passed===L.length
+        ? `<div class="endcta"><h3>You passed every question.</h3><a class="btn" href="${P.next}">${P.nextLabel}</a><button class="btn ghost" id="toreview">Review the features again</button></div>`
+        : `<div class="endcta"><h3>Test: ${passed} of ${L.length} passed</h3><p style="margin:0;color:var(--muted)">Open each feature to answer its question. Features you haven't reviewed yet open the review first.</p><button class="btn ghost" id="toreview">Back to the feature review</button></div>`);
+  return intro+`<div class="band" style="margin-top:44px"><span class="mode">${mode==="test"?"Knowledge test":"Feature review"}</span><span class="line"></span></div>
+   <div class="prog"><i style="width:${Math.round(100*(mode==="test"?passed:reviewed)/L.length)}%"></i></div>`+rows+roi+end;
+}
+
+function tips(){
+ const n={};let i=0;
+ return `
+ <div class="eyebrow">Tips</div>
+ <h1>Tips to find your $1,000</h1>
+ <p class="lede">Pick any tip and use it today. You don't need to read them all.</p>
+ ${TIP_GROUPS.map(([g,title,sub])=>{const rows=TIPS.map((t,ix)=>[t,ix]).filter(([t])=>t.group===g);return `
+ <div class="band"><h2>${title}</h2><span class="line"></span></div><p class="fine" style="margin-top:-4px">${sub}</p>
+ <div class="rows">${rows.map(([t,ix])=>`<button class="row" data-t="${ix}" id="row-${t.id}"><span class="n">${++i}</span><span><b>${t.name}</b><small>${t.tag}</small></span><span class="st"></span></button>`).join("")}</div>`}).join("")}
+ <div class="endcta"><h3>Found one?</h3><p style="margin:0;color:var(--muted)">Log it before anyone else does.</p><a class="btn" href="#/refer">Log a Lead</a></div>`}
+
+/* ---------- Row status + guided highlight ---------- */
+function paintRows(k){
+  if(k==="tips"){TIPS.forEach(t=>{const r=$("#row-"+t.id);const d=S.rev["tip-"+t.id];r.classList.toggle("done",!!d);r.querySelector(".st").textContent=d?"Read":"Open";});return;}
+  const L=PRODUCTS[k].list,mode=S.mode[k]||"review";
+  L.forEach(f=>{const r=$("#row-"+f.id);const d=mode==="test"?S.pass[f.id]:S.rev[f.id];
+    r.classList.toggle("done",!!d);
+    r.querySelector(".st").textContent=mode==="test"?(d?"Passed":(S.rev[f.id]?"Question":"Review first")):(d?"Reviewed":"Open");});
+}
+function highlight(k,fromIdx){
+  document.querySelectorAll(".row.next").forEach(r=>r.classList.remove("next"));
+  let ids;
+  if(k==="tips") ids=TIPS.map(t=>({id:t.id,done:S.rev["tip-"+t.id]}));
+  else {const mode=S.mode[k]||"review";ids=PRODUCTS[k].list.map(f=>({id:f.id,done:mode==="test"?S.pass[f.id]:S.rev[f.id]}));}
+  let n=-1;
+  for(let j=1;j<=ids.length;j++){const c=(fromIdx+j)%ids.length;if(!ids[c].done){n=c;break;}}
+  if(n<0){const e=document.querySelector(".endcta");if(e&&fromIdx>=0)e.scrollIntoView({behavior:"smooth",block:"center"});return;}
+  const r=$("#row-"+ids[n].id);r.classList.add("next");r.querySelector(".st").textContent="Next";
+  if(fromIdx>=0){r.scrollIntoView({behavior:"smooth",block:"center"});r.focus({preventScroll:true});}
+}
+/* Re-render the page behind the drawer so counters, rows and the progress bar update right away */
+function refreshBehind(k){
+  if(k==="tips"){paintRows("tips");counts();return;}
+  const y=scrollY;$("#view").innerHTML=topline()+product(k);bindProduct(k);window.scrollTo(0,y);
+}
+
+/* ---------- Drawer ---------- */
+let cur=null,hideT=null;
+function showDrawer(){
+  const d=$("#drawer"),sc=$("#scrim");clearTimeout(hideT);
+  if(d.hidden){d.hidden=false;sc.hidden=false;void d.offsetWidth;}
+  d.classList.add("on");sc.classList.add("on");
+}
+function openDrawer(k,i){
+  cur={k,i};
+  const body=$("#dbody"),foot=$("#dfoot");
+  if(k==="tips"){const t=TIPS[i];$("#deyebrow").textContent=`Tip ${i+1} of ${TIPS.length}`;$("#dtitle").textContent=t.name;body.innerHTML=t.body;S.rev["tip-"+t.id]=1;save();
+    foot.innerHTML=`<span></span><button class="btn" id="dnext">${i<TIPS.length-1?"Next tip":"Close"}</button>`;}
+  else{
+    const L=PRODUCTS[k].list,f=L[i],mode=S.mode[k]||"review",last=i===L.length-1;
+    $("#deyebrow").textContent=`${PRODUCTS[k].title} · ${i+1} of ${L.length}`;$("#dtitle").textContent=f.name;
+    const review=`<p class="lede" style="font-size:17px;margin-top:14px">${f.tag}.</p>
+       <h3>1 · The benefit to the business</h3><p class="benefit"><b>${f.benefit}</b></p>
+       <h3>2 · The problem it solves</h3><p>${f.problem}</p>
+       <h3>3 · How it works, in plain words</h3><ul>${f.what.map(w=>`<li>${w}</li>`).join("")}</ul>
+       <div class="two sc"><div class="card"><h4>Simple for the owner</h4><p>${f.simple}</p></div><div class="card"><h4>The owner stays in control</h4><p>${f.control}</p></div></div>
+       <h3>4 · What it’s worth</h3><div class="money">${f.money.map(m=>`<p>${m}</p>`).join("")}</div>
+       <h3>Say it like this</h3><div class="say">"${f.say}"</div>`;
+    if(mode==="review"||!S.rev[f.id]){
+      body.innerHTML=review;
+      S.rev[f.id]=1;save();
+      if(mode==="review") foot.innerHTML=`<span></span><button class="btn" id="dnext">${last?"Got it":"Got it, next feature"}</button>`;
+      else foot.innerHTML=`<span></span><button class="btn" id="dask">Answer the question</button>`;
+    } else {
+      const [q,opts,ans]=f.q;
+      body.innerHTML=`<div class="q"><p style="font-weight:700;margin-top:16px">${q}</p>${opts.map((o,j)=>`<label><input type="radio" name="dq" value="${j}"> <span>${o}</span></label>`).join("")}<div class="fb" id="dfb" aria-live="polite"></div></div>`;
+      body.querySelectorAll("input").forEach(inp=>inp.addEventListener("change",()=>{
+        body.querySelectorAll("label").forEach(l=>l.classList.remove("right","wrong"));
+        const j=+inp.value,lab=inp.closest("label");
+        if(j===ans){lab.classList.add("right");$("#dfb").className="fb ok";$("#dfb").textContent="Correct!";S.pass[f.id]=1;save();$("#dnext").disabled=false;refreshBehind(k);}
+        else{lab.classList.add("wrong");$("#dfb").className="fb no";$("#dfb").textContent="Not quite. Try again.";}
+      }));
+      foot.innerHTML=`<button class="btn ghost" id="dpeek">Show the feature</button><button class="btn" id="dnext" ${S.pass[f.id]?"":"disabled"}>${last?"Finish":"Next question"}</button>`;
+      $("#dpeek").onclick=()=>{body.insertAdjacentHTML("beforeend",`<h3>Feature notes</h3><ul>${f.what.map(w=>`<li>${w}</li>`).join("")}</ul>`);$("#dpeek").remove();};
+    }
+    refreshBehind(k);
+  }
+  const nx=$("#dnext");if(nx)nx.onclick=goNext;
+  const ask=$("#dask");if(ask)ask.onclick=()=>openDrawer(k,i);
+  body.querySelectorAll(".copy").forEach(b=>b.onclick=()=>{const t=b.parentElement.querySelector(".txt").textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1500)}).catch(()=>{b.textContent="Select and copy"})});
+  body.scrollTop=0;
+  showDrawer();
+  setTimeout(()=>$("#dclose").focus(),50);
+  counts();
+}
+/* "Next" buttons open the next feature, question or tip directly */
+function goNext(){
+  if(!cur)return;const {k,i}=cur;
+  const len=k==="tips"?TIPS.length:PRODUCTS[k].list.length;
+  if(i<len-1) openDrawer(k,i+1); else closeDrawer();
+}
+function closeDrawer(){
+  if(!cur)return;const {k,i}=cur;cur=null;
+  const d=$("#drawer"),sc=$("#scrim");
+  d.classList.remove("on");sc.classList.remove("on");
+  hideT=setTimeout(()=>{if(!cur){d.hidden=true;sc.hidden=true;$("#dbody").innerHTML="";$("#dfoot").innerHTML="";}},320);
+  if(k!=="tips") refreshBehind(k); else paintRows("tips");
+  highlight(k,i);
+}
+$("#dclose").onclick=closeDrawer;$("#scrim").onclick=closeDrawer;
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&cur)closeDrawer();});
+$("#reset").onclick=()=>{if(!confirm("Reset all of your review and quiz progress?"))return;S={rev:{},pass:{},mode:{}};save();if(cur){cur=null;$("#drawer").hidden=true;$("#scrim").hidden=true;$("#drawer").classList.remove("on");$("#scrim").classList.remove("on");}render();};
+
+/* ---------- Become a Partner: sign-up + agreement in one form ---------- */
+function esc(t){return String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c])}
+function join(){
+  const A=window.PARTNER_AGREEMENT;
+  const agr=A?`<p>${esc(A.intro)}</p><ol>${A.terms.map(([t,x])=>`<li><b>${esc(t)}.</b> ${esc(x)}</li>`).join("")}</ol><p class="fine">Version ${esc(A.version)}</p>`:`<p>The agreement could not load. Please reload the page.</p>`;
+  const src=["Social media","Friends and family","Business owners I know","My own team","Other"];
+  return `
+ <div class="eyebrow">Become a Partner</div>
+ <h1>Two minutes. Free. $1,000 per client.</h1>
+ <ul class="quick"><li><b>You find</b> businesses that miss calls. <b>Jeff closes.</b></li><li><b>$1,000</b> for every client, on either STELLAR product, paid the Friday after their 7-day free trial ends.</li><li>You're an independent contractor: your hours, no quota, no cost. We'll ask for a W-9 before your first payout.</li></ul>
+ <form class="join" id="joinform" novalidate>
+  <div class="fields">
+   <label>Full legal name<input name="name" autocomplete="name" required maxlength="120"></label>
+   <label>Email<input name="email" type="email" autocomplete="email" required maxlength="160"></label>
+   <label>Mobile phone<input name="phone" type="tel" autocomplete="tel" required maxlength="30" placeholder="(000) 000-0000"></label>
+   <label>City and state<input name="city_state" autocomplete="address-level2" required maxlength="120" placeholder="City, ST"></label>
+  </div>
+  <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+  <h3 id="agrh">The Partner Agreement (scroll to the end)</h3>
+  <div class="agreement" id="agreement" tabindex="0" role="region" aria-labelledby="agrh">${agr}</div>
+  <p class="fine" id="scrollnote">Scroll to the end of the agreement to accept it. <a href="/training/stellar-partner-agreement-${A?esc(A.version):""}.pdf" target="_blank" rel="noopener">Download a copy (PDF)</a></p>
+  <label class="tick" id="agreelabel"><input type="checkbox" name="agreed" id="agreed" disabled> I have read and agree to the STELLAR Marketing Partner Agreement.</label>
+  <label class="sig">Type your full legal name to sign<input name="signature" id="signature" required maxlength="120" autocomplete="off"></label>
+  <p class="fine">By submitting this form, you agree to the STELLAR Marketing Partner Agreement above.</p>
+  <div class="formerr" id="formerr" role="alert" aria-live="assertive"></div>
+  <button class="btn" type="submit" id="joinsubmit">Become a Partner</button>
+ </form>
+ <div class="endcta" id="joindone" hidden tabindex="-1"><h3>Welcome aboard, Partner.</h3><p style="margin:0">You're signed up. A confirmation email with a copy of the agreement is on its way to <b id="joinemail"></b>.</p><p style="margin:0;color:var(--muted)">Your private dashboard link is in that email, with today's list of businesses to call. Start after 6 PM.</p><div class="ctas" style="margin:4px 0 0"><a class="btn" id="joindash" href="/training/dashboard/">Open my dashboard</a><a class="btn ghost" href="#/tips">Hunt tips</a><a class="btn ghost" href="#/refer">Log a Lead</a></div></div>`}
+function bindJoin(){
+  const f=$("#joinform"),box=$("#agreement"),agreed=$("#agreed"),btn=$("#joinsubmit"),err=$("#formerr");
+  if(!f)return;
+  const unlock=()=>{if(box.scrollTop+box.clientHeight>=box.scrollHeight-8){agreed.disabled=false;$("#agreelabel").classList.add("open");$("#scrollnote").firstChild.textContent="You've reached the end of the agreement. ";}};
+  box.addEventListener("scroll",unlock);setTimeout(unlock,0);
+  const ready=()=>{};
+  // The button stays tappable (phone autofill doesn't always fire input events); on tap we say exactly what's missing.
+  const need=[["name","your full legal name"],["email","your email"],["phone","your mobile phone"],["city_state","your city and state"]];
+  const missing=()=>{for(const [n,label] of need){const el=f.elements[n];if(!el.value.trim()||!el.checkValidity())return [el,"Please enter "+label+"."];}
+    if(agreed.disabled)return [box,"Please scroll to the end of the agreement to accept it."];
+    if(!agreed.checked)return [agreed,"Please tick the box to accept the agreement."];
+    if(!f.elements.signature.value.trim())return [f.elements.signature,"Please type your full legal name to sign."];
+    return null;};
+  f.onsubmit=async e=>{
+    e.preventDefault();err.textContent="";
+    const m=missing();if(m){err.textContent=m[1];m[0].focus();return;}
+    const d=new FormData(f);
+    const name=(d.get("name")||"").trim().replace(/\s+/g," "),sig=(d.get("signature")||"").trim().replace(/\s+/g," ");
+    if(sig.toLowerCase()!==name.toLowerCase()){err.textContent="Please type your full legal name exactly as entered above to sign.";$("#signature").focus();return;}
+    const body={name,email:d.get("email"),phone:d.get("phone"),city_state:d.get("city_state"),sources:d.getAll("sources"),training_complete:!!d.get("training_complete"),agreed:agreed.checked,signature:sig,agreement_version:window.PARTNER_AGREEMENT&&window.PARTNER_AGREEMENT.version,website:d.get("website")};
+    btn.disabled=true;btn.textContent="Submitting…";
+    try{
+      const r=await fetch("/api/partner-signup",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+      const j=await r.json().catch(()=>({}));
+      if(!r.ok||!j.ok)throw new Error(j.error||"Something went wrong. Please try again.");
+      f.hidden=true;$("#joinemail").textContent=body.email;const dn=$("#joindone");dn.hidden=false;dn.focus();
+      if(j.dashboard_url){const a=$("#joindash");if(a)a.href=j.dashboard_url;try{localStorage.setItem("stellar-partner-dash",new URL(j.dashboard_url).searchParams.get("k")||"")}catch(_){}}
+      try{localStorage.setItem("stellar-partner-joined",JSON.stringify({at:new Date().toISOString(),id:j.id,email:String(body.email||"").trim().toLowerCase(),phone:String(body.phone||"").trim()}))}catch(_){}
+    }catch(x){err.textContent=x.message;btn.textContent="Become a Partner";btn.disabled=false;}
+  };
+}
+
+/* ---------- Log a Lead ---------- */
+function refer(){
+  return `
+ <div class="eyebrow">Log a Lead</div>
+ <h1>Found one? Log it.</h1>
+ <p class="lede">The first partner to log a business gets the credit. Jeff takes it from here.</p>
+ <form class="join" id="referform" novalidate>
+  <fieldset class="types" id="types"><legend>How did you find this business?</legend>
+   <label class="type"><input type="radio" name="lead_type" value="voicemail" checked><span><b>I got their voicemail</b><small>I called after hours (or they didn't answer). Jeff makes the callback.</small></span></label>
+   <label class="type"><input type="radio" name="lead_type" value="known"><span><b>Someone I know</b><small>The owner said Jeff can call them.</small></span></label>
+  </fieldset>
+  <div class="fields">
+   <label>Your email (the one you signed up with)<input name="partner_email" type="email" autocomplete="email" required maxlength="160" placeholder="name@example.com"></label>
+  </div>
+  <h3>The business</h3>
+  <div class="fields">
+   <label>Business name<input name="business_name" autocomplete="off" required maxlength="160"></label>
+   <label>Business phone<input name="contact_phone" type="tel" autocomplete="off" required maxlength="30" placeholder="(000) 000-0000"></label>
+   <label><span class="known-req">Owner or contact name</span><input name="contact_name" autocomplete="off" maxlength="120"></label>
+   <label>Owner or business email (optional)<input name="contact_email" type="email" autocomplete="off" maxlength="160" placeholder="name@business.com"></label>
+   <label>Street address (optional)<input name="address" autocomplete="off" maxlength="160"></label>
+   <label>City<input name="city" autocomplete="off" required maxlength="80"></label>
+   <label>State<input name="state" autocomplete="off" required maxlength="2" placeholder="ST" style="text-transform:uppercase"></label>
+   <label>ZIP (optional)<input name="zip" autocomplete="off" inputmode="numeric" maxlength="10" placeholder="00000"></label>
+   <label>Website (optional)<input name="business_website" type="url" autocomplete="off" maxlength="200" placeholder="https://"></label>
+  </div>
+  <label class="notes">Notes (optional)<textarea name="notes" rows="2" maxlength="1000" placeholder="For example: advertises 24/7, went to voicemail at 9:10 PM"></textarea></label>
+  <label class="tick known-only" hidden><input type="checkbox" name="owner_ok" id="owner_ok"> The owner said STELLAR can contact them.</label>
+  <p class="fine" id="notpartner" hidden>Not a partner yet? <a href="#/join">Sign up first</a>. It takes two minutes.</p>
+  <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+  <div class="formerr" id="refererr" role="alert" aria-live="assertive"></div>
+  <button class="btn" type="submit" id="refersubmit">Log it</button>
+ </form>
+ <div class="endcta" id="referdone" hidden tabindex="-1"></div>
+ <p class="fine">Credit lasts 90 days from the day you log it. A business already in STELLAR's system, or already logged by another partner, isn't eligible. Up to 25 voicemail finds a day.</p>`}
+function bindRefer(){
+  const f=$("#referform"),btn=$("#refersubmit"),err=$("#refererr"),done=$("#referdone");
+  if(!f)return;
+  try{const j=JSON.parse(localStorage.getItem("stellar-partner-joined")||"null");if(j&&j.email)f.elements.partner_email.value=j.email;}catch(_){}
+  const type=()=>f.elements.lead_type.value;
+  const sync=()=>{document.querySelectorAll(".known-only").forEach(el=>el.hidden=type()!=="known");$(".known-req").textContent=type()==="known"?"Owner or contact name":"Owner or contact name (if you know it)";};
+  f.querySelectorAll('input[name="lead_type"]').forEach(r=>r.onchange=sync);sync();
+  const missing=()=>{
+    const need=[["partner_email","the email you signed up with"],["business_name","the business's name"],["contact_phone","the business's phone number"],["city","the business's city"],["state","the business's state (2 letters)"]];
+    if(type()==="known")need.push(["contact_name","the owner's name"]);
+    for(const [n,label] of need){const el=f.elements[n];if(!el.value.trim()||!el.checkValidity())return [el,"Please enter "+label+"."];}
+    if(f.elements.contact_phone.value.replace(/\D/g,"").replace(/^1(?=\d{10}$)/,"").length!==10)return [f.elements.contact_phone,"Please enter the business's 10-digit phone number."];
+    if(!/^[A-Za-z]{2}$/.test(f.elements.state.value.trim()))return [f.elements.state,"Please enter the state as 2 letters."];
+    const ce=f.elements.contact_email;if(ce.value.trim()&&!ce.checkValidity())return [ce,"That email doesn't look right. Fix it or leave it blank."];
+    const z=f.elements.zip.value.trim();if(z&&!/^\d{5}(-\d{4})?$/.test(z))return [f.elements.zip,"ZIP should be 5 digits. Fix it or leave it blank."];
+    if(type()==="known"&&!$("#owner_ok").checked)return [$("#owner_ok"),"Please confirm the owner said STELLAR can contact them."];
+    return null;};
+  const day=iso=>iso?new Date(iso).toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"}):"";
+  f.onsubmit=async e=>{
+    e.preventDefault();err.textContent="";$("#notpartner").hidden=true;
+    const m=missing();if(m){err.textContent=m[1];m[0].focus();return;}
+    const d=new FormData(f);const body=Object.fromEntries(d.entries());body.owner_ok=$("#owner_ok").checked;body.lead_type=type();
+    if(body.lead_type==="voicemail")body.owner_ok=false;
+    body.state=String(body.state||"").trim().toUpperCase();body.city_state=[String(body.city||"").trim(),body.state].filter(Boolean).join(", ");
+    btn.disabled=true;btn.textContent="Logging…";
+    try{
+      const r=await fetch("/api/partner-referral",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+      const j=await r.json().catch(()=>({}));
+      if(j.code==="not_partner"){$("#notpartner").hidden=false;throw new Error(j.error);}
+      if(!r.ok||!j.ok)throw new Error(j.error||"Something went wrong. Please try again.");
+      try{const prev=JSON.parse(localStorage.getItem("stellar-partner-joined")||"{}");localStorage.setItem("stellar-partner-joined",JSON.stringify({...prev,email:String(body.partner_email).trim().toLowerCase()}));}catch(_){}
+      const biz=esc(body.business_name);
+      const next=body.lead_type==="voicemail"?"Jeff makes the callback. Keep hunting.":"Tell the owner Jeff will call within a day. Jeff takes it from there.";
+      const msg={
+        logged:`<h3>Logged. ${biz} is yours.</h3><p style="margin:0">Your credit lasts until <b>${day(j.credit_until)}</b>. A confirmation email is on its way.</p><p style="margin:0;color:var(--muted)">${next}</p>`,
+        already_yours:`<h3>You already logged ${biz}.</h3><p style="margin:0">You logged it on ${day(j.logged_at)}, and your credit lasts until <b>${day(j.credit_until)}</b>. Nothing else to do.</p>`,
+        taken:`<h3>${biz} was already logged by another partner.</h3><p style="margin:0">The first partner to log a business gets the credit. Keep going: there are plenty more.</p>`,
+        in_system:`<h3>${biz} is already in STELLAR's system.</h3><p style="margin:0">It isn't eligible for credit. Keep going: there are plenty more.</p>`
+      }[j.status]||`<h3>Received.</h3>`;
+      f.hidden=true;done.innerHTML=msg+`<div class="ctas" style="margin:4px 0 0"><button class="btn" type="button" id="referagain">Log another</button><a class="btn ghost" href="#/mine">My Leads</a></div>`;done.hidden=false;done.focus();
+      $("#referagain").onclick=()=>{render();window.scrollTo(0,0);};
+    }catch(x){err.textContent=x.message;}
+    finally{btn.disabled=false;btn.textContent="Log it";}
+  };
+}
+
+/* ---------- My Leads ---------- */
+function mine(){return `
+ <div class="eyebrow">My Leads</div>
+ <h1>Your leads, your $1,000s</h1>
+ <p class="lede">Every business you've logged and where it stands.</p>
+ <form class="join" id="mineform" novalidate>
+  <div class="fields">
+   <label>Email you signed up with<input name="email" type="email" autocomplete="email" required maxlength="160"></label>
+   <label>Mobile number you signed up with<input name="phone" type="tel" autocomplete="tel" required maxlength="30"></label>
+  </div>
+  <div class="formerr" id="mineerr" role="alert" aria-live="assertive"></div>
+  <button class="btn" type="submit" id="minesubmit">Show my leads</button>
+ </form>
+ <div id="mineout"></div>`}
+function bindMine(){
+  const f=$("#mineform"),btn=$("#minesubmit"),err=$("#mineerr"),out=$("#mineout");
+  if(!f)return;
+  try{const j=JSON.parse(localStorage.getItem("stellar-partner-joined")||"null");if(j&&j.email)f.elements.email.value=j.email;if(j&&j.phone)f.elements.phone.value=j.phone;}catch(_){}
+  const day=iso=>iso?new Date(iso).toLocaleDateString("en-US",{month:"short",day:"numeric"}):"";
+  f.onsubmit=async e=>{
+    e.preventDefault();err.textContent="";
+    const email=f.elements.email.value.trim(),phone=f.elements.phone.value.trim();
+    if(!email||!phone){err.textContent="Enter the email and mobile number you signed up with.";return;}
+    btn.disabled=true;btn.textContent="Loading…";
+    try{
+      const r=await fetch("/api/partner-my-referrals",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email,phone})});
+      const j=await r.json().catch(()=>({}));
+      if(!r.ok||!j.ok)throw new Error(j.error||"Something went wrong. Please try again.");
+      try{const prev=JSON.parse(localStorage.getItem("stellar-partner-joined")||"{}");localStorage.setItem("stellar-partner-joined",JSON.stringify({...prev,email:email.toLowerCase(),phone}));}catch(_){}
+      const s=j.summary;
+      out.innerHTML=`<div class="earn"><div><small>Logged</small><b>${s.logged}</b><span>businesses</span></div><div><small>Talking with Jeff</small><b>${s.talking}</b><span>in progress</span></div><div><small>Clients</small><b>${money(s.earned)}</b><span>${s.clients} ${s.clients===1?"client":"clients"}</span></div></div>`+
+        (j.leads.length?`<div class="rows">${j.leads.map(l=>`<div class="row lead ${l.tone}"><span class="n">${l.lead_type==="voicemail"?"☎":"★"}</span><span><b>${esc(l.business_name)}</b><small>${l.lead_type==="voicemail"?"Voicemail find":"Someone I know"} · logged ${day(l.logged_at)}</small><span class="steps4">${[1,2,3,4].map(n=>`<i class="${l.step>=n?"on":""}"></i>`).join("")}</span></span><span class="st">${esc(l.label)}</span></div>`).join("")}</div>`
+        :`<div class="endcta"><h3>No leads yet</h3><p style="margin:0;color:var(--muted)">Make 10 calls after 6 PM tonight and log every voicemail.</p><a class="btn" href="#/tips">Hunt tips</a></div>`);
+      f.hidden=true;
+    }catch(x){err.textContent=x.message;}
+    finally{btn.disabled=false;btn.textContent="Show my leads";}
+  };
+}
+
+/* ---------- ROI ---------- */
+function roi(){
+  const v=id=>Math.max(0,parseFloat($("#"+id).value)||0);
+  const lost=v("r-calls")*v("r-miss")/100*v("r-real")/100*v("r-close")/100*v("r-job");
+  const jobs=Math.round(v("r-calls")*v("r-miss")/100*v("r-real")/100*v("r-close")/100);
+  $("#roi-out").innerHTML=`<div><b>${money(lost)}</b><span>revenue at risk each month</span></div><div><b>${money(lost*12)}</b><span>revenue at risk each year</span></div><div><b>${jobs}</b><span>${jobs===1?"job":"jobs"} at risk each month</span></div>`;
+}
+
+/* ---------- Router ---------- */
+function bindProduct(k){
+  paintRows(k);
+  document.querySelectorAll(".row[data-i]").forEach(r=>r.onclick=()=>openDrawer(k,+r.dataset.i));
+  const t=$("#totest");if(t)t.onclick=()=>{S.mode[k]="test";save();render();highlight(k,-1);window.scrollTo({top:document.querySelector(".band .mode").getBoundingClientRect().top+scrollY-80,behavior:"smooth"});};
+  const rv=$("#toreview");if(rv)rv.onclick=()=>{S.mode[k]="review";save();render();};
+  if($("#roi-out")){document.querySelectorAll(".roi input").forEach(x=>x.oninput=roi);roi();}
+  counts();
+}
+/* Every section keeps the Home headline and purpose in view */
+function topline(){return `<div class="topline"><span><b>Earn $1,000</b> for every business you connect. You find it, Jeff closes it.</span><a href="#/refer">Log a Lead</a></div>`}
+function render(){
+  const r=(location.hash.replace(/^#\/?/,"")||"home");
+  const route=["home","join","refer","mine","a","b","tips"].includes(r)?r:"home";
+  document.querySelectorAll(".nav a").forEach(a=>a.classList.toggle("on",a.dataset.r===route));
+  const v=$("#view");
+  if(route==="home")v.innerHTML=home();
+  else if(route==="join"){v.innerHTML=join();bindJoin();}
+  else if(route==="refer"){v.innerHTML=refer();bindRefer();}
+  else if(route==="mine"){v.innerHTML=mine();bindMine();}
+  else if(route==="tips"){v.innerHTML=topline()+tips();paintRows("tips");document.querySelectorAll(".row[data-t]").forEach(b=>b.onclick=()=>openDrawer("tips",+b.dataset.t));highlight("tips",-1);}
+  else{v.innerHTML=topline()+product(route);bindProduct(route);highlight(route,-1);}
+  counts();
+}
+window.addEventListener("hashchange",()=>{if(cur){closeDrawer();clearTimeout(hideT);$("#drawer").hidden=true;$("#scrim").hidden=true;}render();window.scrollTo(0,0);$("#main").focus({preventScroll:true});});
+render();
+</script>
+</body>
+</html>

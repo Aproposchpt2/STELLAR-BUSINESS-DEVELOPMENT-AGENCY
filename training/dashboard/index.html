@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>My Calling Dashboard | STELLAR Marketing Partner</title>
+<meta name="theme-color" content="#050505">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;700&family=Syncopate:wght@400&display=swap">
+<style>
+:root{--bg:#050505;--surface:#0d0c0a;--raised:#14120d;--ink:#F7F4EC;--muted:#c9c2b0;--line:#C8A84B44;--accent:#E4C878;--signal:#C8A84B;--good:#7fcf9d;--bad:#ff8a73;--soft:#1a1710;
+  --display:"Cormorant Garamond",Georgia,serif;--body:"DM Sans",ui-sans-serif,system-ui,sans-serif;--mono:"Syncopate","DM Sans",sans-serif;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body)}a{color:var(--accent)}button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--signal);outline-offset:2px}[hidden]{display:none!important}
+.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,22%);min-height:100vh}
+main{padding:32px clamp(16px,4vw,48px) 96px;min-width:0}
+.eyebrow{font:400 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--signal)}
+h1{font:500 clamp(34px,4.6vw,52px)/1.05 var(--display);margin:6px 0 8px}
+.lede{color:var(--muted);margin:0 0 18px;max-width:62ch}
+.btn{display:inline-block;background:var(--signal);color:#050505;border:1px solid var(--signal);padding:12px 20px;font-weight:700;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--accent);border-color:var(--line)}.btn[disabled]{opacity:.45;cursor:not-allowed}
+.hint{background:var(--soft);border-left:3px solid var(--accent);padding:10px 14px;margin:0 0 16px;font-size:15px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.chip{border:1px solid var(--line);background:var(--surface);padding:6px 12px;font-size:14px;color:var(--muted)}.chip.on{border-color:var(--accent);color:var(--ink);background:var(--raised)}
+.list{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);padding:14px 16px;transition:border-color .2s}
+.row:hover{border-color:var(--accent)}
+.row .dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--muted)}
+.row b{display:block;font:600 20px/1.2 var(--display)}.row small{display:block;color:var(--muted);font-size:14px}
+.row .st{font:400 9px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:right;max-width:170px}
+.row.green b,.row.green .st{color:var(--good)}.row.green .dot{background:var(--good);border-color:var(--good)}.row.green{border-color:#7fcf9d66}
+.row.red b,.row.red .st{color:var(--bad)}.row.red .dot{background:var(--bad);border-color:var(--bad)}
+.row.grey{opacity:.6}.row.grey .dot{background:var(--muted)}
+.row.next{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.tz{display:inline-block;margin-top:4px;font-size:12px;padding:1px 8px;border:1px solid var(--line);color:var(--muted)}.tz.go{border-color:var(--good);color:var(--good)}
+.local{border:1px solid var(--line);padding:10px 14px;font-size:15px}.local.go{border-color:var(--good);color:var(--good)}.local.wait{border-color:var(--accent)}
+.steps4{display:flex;gap:4px;margin-top:6px}.steps4 i{display:block;height:4px;flex:1;max-width:44px;background:var(--soft)}.steps4 i.on{background:var(--good)}
+/* Right-side admin panel */
+.panel{position:sticky;top:0;height:100vh;overflow:auto;border-left:1px solid var(--line);background:var(--surface);padding:24px 20px;display:flex;flex-direction:column;gap:14px}
+.brand b{font:500 26px var(--display);letter-spacing:.12em;display:block}.brand small{font:400 9px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--signal)}
+.who{color:var(--muted);font-size:14px}
+.stat{border:1px solid var(--line);padding:12px 14px;background:var(--bg)}
+.stat small{display:block;font:400 9px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.stat b{display:block;font:500 40px/1.05 var(--display);color:var(--accent)}
+.stat.green b{color:var(--good)}.stat.red b{color:var(--bad)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.prog{height:6px;background:var(--soft)}.prog i{display:block;height:100%;background:var(--accent);width:0;transition:width .4s}
+.panel nav{display:grid;gap:6px;font-size:15px}.panel nav a{text-decoration:none;border:1px solid var(--line);padding:8px 12px;color:var(--ink)}.panel nav a:hover{border-color:var(--accent)}
+.demo{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}.demo b{display:block;font:500 22px var(--display);color:var(--accent)}
+/* Drawer */
+.scrim{position:fixed;inset:0;background:#000a;opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(520px,100%);background:var(--surface);border-left:1px solid var(--accent);z-index:21;transform:translateX(102%);transition:transform .3s ease;display:flex;flex-direction:column}.drawer.on{transform:none}
+.dhead{display:flex;justify-content:space-between;align-items:start;gap:12px;padding:22px 22px 12px;border-bottom:1px solid var(--line)}
+.dhead h2{margin:4px 0 0;font:500 34px/1.1 var(--display)}
+.x{background:none;border:1px solid var(--line);color:var(--accent);width:40px;height:40px;font-size:22px;flex:none}
+.dbody{padding:18px 22px;overflow:auto;flex:1;display:grid;gap:14px;align-content:start}
+.call{display:block;text-align:center;background:var(--signal);color:#050505;font:700 24px var(--body);padding:16px;text-decoration:none}
+.meta{color:var(--muted);font-size:15px}.meta div{margin:2px 0}
+.how{background:var(--soft);border:1px solid var(--line);padding:12px 14px;font-size:15px}.how p{margin:4px 0}
+.result{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.result button{padding:16px 10px;font:700 18px var(--body);border:2px solid}
+.lead{background:#0f1f15;border-color:var(--good)!important;color:var(--good)}.nolead{background:#24110c;border-color:var(--bad)!important;color:var(--bad)}
+.done{border:1px solid var(--line);padding:14px;font-size:16px}.done.green{border-color:var(--good);color:var(--good)}.done.red{border-color:var(--bad);color:var(--bad)}
+.dfoot{padding:14px 22px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}
+.dfoot .btn{flex:1;text-align:center;font-size:18px}
+.err{color:var(--bad);font-weight:700}.err:empty{display:none}
+.gate{max-width:560px;display:grid;gap:12px}.gate input{font:500 17px var(--body);padding:10px 11px;border:1px solid var(--line);background:var(--surface);color:var(--ink);width:100%}
+.empty{border:1px solid var(--accent);background:var(--raised);padding:22px;display:grid;gap:10px;justify-items:start}
+@media (max-width:900px){
+  .app{grid-template-columns:1fr}.panel{order:-1;position:sticky;top:0;z-index:10;height:auto;border-left:0;border-bottom:1px solid var(--line);padding:10px 14px;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px}
+  .panel nav,.demo,.who,.panel .prog,.brand small{display:none}.brand b{font-size:18px}
+  .stats{display:flex;gap:6px;flex:1}.stat{padding:4px 8px;flex:1}.stat b{font-size:22px}.stat small{font-size:7px}
+  main{padding-top:20px}.row .st{max-width:110px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+ <main id="main">
+  <div id="gate" class="gate" hidden>
+   <div class="eyebrow">My Calling Dashboard</div>
+   <h1>Get your dashboard link</h1>
+   <p class="lede" id="gatemsg">Enter the email you signed up with. We'll email you your private dashboard link.</p>
+   <input id="gateemail" type="email" autocomplete="email" placeholder="name@example.com">
+   <button class="btn" id="gatesend" type="button">Email my link</button>
+   <p class="err" id="gateerr" role="alert"></p>
+   <p class="lede" style="font-size:15px">Not a partner yet? <a href="/training/#/join">Sign up in 2 minutes</a>.</p>
+  </div>
+  <div id="board" hidden>
+   <div class="eyebrow">My Calling Dashboard</div>
+   <h1>Today's businesses to call</h1>
+   <div class="hint" id="timehint"></div>
+   <div class="chips" role="tablist">
+    <button class="chip on" data-f="all">All</button><button class="chip" data-f="todo">To call</button><button class="chip" data-f="green">Green (leads)</button><button class="chip" data-f="red">Red (no lead)</button>
+   </div>
+   <div class="list" id="list"></div>
+  </div>
+  <p class="err" id="loaderr" role="alert"></p>
+ </main>
+ <aside class="panel" aria-label="Your numbers">
+  <div class="brand"><b>STELLAR</b><small>Partner Dashboard</small></div>
+  <div class="who" id="who"></div>
+  <div class="stats">
+   <div class="stat"><small>To call</small><b id="s-todo">0</b></div>
+   <div class="stat green"><small>Green</small><b id="s-green">0</b></div>
+   <div class="stat red"><small>Red</small><b id="s-red">0</b></div>
+   <div class="stat"><small>Earned</small><b id="s-earned">$0</b></div>
+  </div>
+  <div class="prog" title="Today's list progress"><i id="prog"></i></div>
+  <nav><a href="/training/#/tips">Tips</a><a href="/training/#/refer">Log a lead I found myself</a><a href="/training/#/">How I get paid</a></nav>
+  <div class="demo">Demo line for owners<b>(702) 710-2622</b></div>
+ </aside>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dname" hidden>
+ <div class="dhead"><div><div class="eyebrow" id="dpos"></div><h2 id="dname"></h2></div><button class="x" id="dclose" aria-label="Close">×</button></div>
+ <div class="dbody" id="dbody"></div>
+ <div class="dfoot"><button class="btn" id="dnext" type="button">Next</button></div>
+</aside>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const fmtPhone=p=>{const d=String(p||"").replace(/\D/g,"").replace(/^1(?=\d{10}$)/,"");return d.length===10?`(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`:p;};
+const money=n=>"$"+Math.round(n).toLocaleString("en-US");
+// Each business's local time, from its state. Offices count as closed (prime time to call)
+// outside Mon-Fri 8 AM-6 PM and Sat 8 AM-1 PM, local to the business.
+const TZ={AL:"America/Chicago",AK:"America/Anchorage",AZ:"America/Phoenix",AR:"America/Chicago",CA:"America/Los_Angeles",CO:"America/Denver",CT:"America/New_York",DE:"America/New_York",DC:"America/New_York",FL:"America/New_York",GA:"America/New_York",HI:"Pacific/Honolulu",ID:"America/Boise",IL:"America/Chicago",IN:"America/Indiana/Indianapolis",IA:"America/Chicago",KS:"America/Chicago",KY:"America/New_York",LA:"America/Chicago",ME:"America/New_York",MD:"America/New_York",MA:"America/New_York",MI:"America/Detroit",MN:"America/Chicago",MS:"America/Chicago",MO:"America/Chicago",MT:"America/Denver",NE:"America/Chicago",NV:"America/Los_Angeles",NH:"America/New_York",NJ:"America/New_York",NM:"America/Denver",NY:"America/New_York",NC:"America/New_York",ND:"America/Chicago",OH:"America/New_York",OK:"America/Chicago",OR:"America/Los_Angeles",PA:"America/New_York",RI:"America/New_York",SC:"America/New_York",SD:"America/Chicago",TN:"America/Chicago",TX:"America/Chicago",UT:"America/Denver",VT:"America/New_York",VA:"America/New_York",WA:"America/Los_Angeles",WV:"America/New_York",WI:"America/Chicago",WY:"America/Denver"};
+function local(p){
+  const tz=TZ[String(p.state||"").toUpperCase()];if(!tz)return null;
+  const now=new Date();
+  const parts=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:tz,weekday:"short",hour:"numeric",minute:"2-digit",hour12:false}).formatToParts(now).map(x=>[x.type,x.value]));
+  const h=(+parts.hour%24)+(+parts.minute)/60,day=parts.weekday;
+  const open=day==="Sun"?false:day==="Sat"?(h>=8&&h<13):(h>=8&&h<18);
+  const time=now.toLocaleTimeString("en-US",{timeZone:tz,hour:"numeric",minute:"2-digit"});
+  const abbr=(new Intl.DateTimeFormat("en-US",{timeZone:tz,timeZoneName:"short"}).formatToParts(now).find(x=>x.type==="timeZoneName")||{}).value||"";
+  let closeMine="";
+  if(open){const closeH=day==="Sat"?13:18;const mins=Math.round((closeH-h)*60);closeMine=new Date(now.getTime()+mins*60000).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"});}
+  return {tz,time,abbr,open,closeAt:day==="Sat"?"1 PM":"6 PM",closeMine};
+}
+let K=new URLSearchParams(location.search).get("k");
+try{if(K)localStorage.setItem("stellar-partner-dash",K);else K=localStorage.getItem("stellar-partner-dash");}catch(_){}
+if(K&&location.search)history.replaceState(null,"",location.pathname); // keep the private link out of the address bar
+let DATA=null,FILTER="all",CUR=null,BUSY=false;
+
+async function api(body){
+  const r=await fetch("/api/partner-dashboard",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||!j.ok){const e=new Error(j.error||"Something went wrong. Please try again.");e.code=j.code;throw e;}
+  return j;
+}
+function showGate(msg){$("#board").hidden=true;$("#gate").hidden=false;if(msg)$("#gatemsg").textContent=msg;}
+$("#gatesend").onclick=async()=>{
+  const email=$("#gateemail").value.trim();$("#gateerr").textContent="";
+  if(!email){$("#gateerr").textContent="Enter the email you signed up with.";return;}
+  $("#gatesend").disabled=true;
+  try{const j=await api({action:"sendlink",email});$("#gatemsg").textContent=j.message;}catch(e){$("#gateerr").textContent=e.message;}
+  finally{$("#gatesend").disabled=false;}
+};
+
+function timeHint(){
+  const todo=DATA?DATA.prospects.filter(p=>p.state_==="todo"):[];
+  const closed=todo.filter(p=>{const l=local(p);return l&&!l.open;});
+  const rule=" Voicemail or no answer = <b>Lead</b>. A person answers = <b>No lead</b>.";
+  if(!todo.length){$("#timehint").innerHTML="Call after their offices close, in <b>their</b> time zone."+rule;return;}
+  if(closed.length)$("#timehint").innerHTML=`<b>Prime time: ${closed.length} of ${todo.length} offices are closed right now.</b> They're at the top, tagged green. Call them first.`+rule;
+  else{const soon=todo.map(local).filter(Boolean).filter(l=>l.closeMine)[0];
+    $("#timehint").innerHTML=`<b>Their offices are open right now.</b> Wait until they close${soon?`: ${soon.closeAt} their time is <b>${soon.closeMine} your time</b>`:""}.`+rule;}
+}
+function ordered(){const L=DATA?DATA.prospects.slice():[];const rank=p=>{if(p.state_!=="todo")return 2;const l=local(p);return l&&!l.open?0:1;};return L.map((p,i)=>[p,i]).sort((a,b)=>rank(a[0])-rank(b[0])||a[1]-b[1]).map(x=>x[0]);}
+function rowsFiltered(){const L=ordered();return FILTER==="all"?L:L.filter(p=>FILTER==="todo"?p.state_==="todo":p.color===FILTER);}
+function paint(){
+  const s=DATA.summary;
+  $("#s-todo").textContent=s.to_call;$("#s-green").textContent=s.green;$("#s-red").textContent=s.red;$("#s-earned").textContent=money(s.earned);
+  const today=DATA.prospects.filter(p=>p.state_==="todo").length;const total=DATA.batch;$("#prog").style.width=Math.max(0,Math.min(100,(1-today/total)*100))+"%";
+  $("#who").textContent=DATA.partner_name?`Signed in as ${DATA.partner_name}`:"";
+  const L=rowsFiltered();
+  if(!DATA.prospects.length){$("#list").innerHTML=`<div class="empty"><h3 style="margin:0">Your list is being prepared</h3><p style="margin:0;color:var(--muted)">New businesses are added regularly. Until then, find your own with the Voicemail Hunt and log them.</p><a class="btn" href="/training/#/tips">Voicemail Hunt tips</a></div>`;return;}
+  if(!L.length){$("#list").innerHTML=`<p class="lede">Nothing here yet.</p>`;return;}
+  $("#list").innerHTML=L.map(p=>`<button class="row ${p.color}" data-id="${p.id}"><span class="dot"></span><span><b>${esc(p.business_name)}</b><small>${esc([p.city,p.state].filter(Boolean).join(", "))} · ${esc(fmtPhone(p.phone))}</small>${p.state_==="todo"?(()=>{const l=local(p);return l?`<span class="tz ${l.open?"":"go"}">${esc(l.time)} ${esc(l.abbr)} · ${l.open?"Office open":"Closed now · call"}</span>`:""})():""}${p.color==="green"?`<span class="steps4">${[1,2,3,4].map(n=>`<i class="${(p.step||1)>=n?"on":""}"></i>`).join("")}</span>`:""}</span><span class="st">${esc(p.label)}</span></button>`).join("");
+  document.querySelectorAll(".row[data-id]").forEach(r=>r.onclick=()=>open(r.dataset.id));
+}
+function nextTodo(afterId){
+  const L=ordered();const i=L.findIndex(p=>p.id===afterId);
+  return L.slice(i+1).find(p=>p.state_==="todo")||L.find(p=>p.state_==="todo"&&p.id!==afterId)||null;
+}
+function open(id){
+  const p=DATA.prospects.find(x=>x.id===id);if(!p)return;CUR=id;
+  const todo=ordered().filter(x=>x.state_==="todo");const pos=todo.findIndex(x=>x.id===id);
+  $("#dpos").textContent=p.state_==="todo"?`To call · ${pos+1} of ${todo.length}`:(p.color==="green"?"In your pipeline":p.color==="red"?"No lead":"Recorded");
+  $("#dname").textContent=p.business_name;
+  const addr=[p.address,[p.city,p.state].filter(Boolean).join(", "),p.zip].filter(Boolean).join(" · ");
+  let action="";
+  const l=local(p);
+  const localBox=p.state_==="todo"&&l?(l.open?`<div class="local wait">It's <b>${esc(l.time)} ${esc(l.abbr)}</b> there and their office is <b>open</b>. A person will likely answer. Best to call after ${l.closeAt} their time (<b>${esc(l.closeMine)} your time</b>).</div>`:`<div class="local go">It's <b>${esc(l.time)} ${esc(l.abbr)}</b> there. Their office is <b>closed</b>. Call now.</div>`):"";
+  if(p.state_==="todo") action=localBox+`<div class="how"><p><b>Voicemail, full mailbox or no answer?</b> Hang up and tap <b>Lead</b>.</p><p><b>A person answers?</b> Say "Sorry to bother you, I'll call back during business hours," then tap <b>No lead</b>.</p></div>
+    <div class="result"><button class="lead" id="b-lead" type="button">✓ Lead</button><button class="nolead" id="b-nolead" type="button">✕ No lead</button></div>`;
+  else if(p.color==="green") action=`<div class="done green"><b>Green: in your pipeline.</b><br>Status: ${esc(p.label)}<span class="steps4">${[1,2,3,4].map(n=>`<i class="${(p.step||1)>=n?"on":""}"></i>`).join("")}</span><small style="color:var(--muted)">Jeff makes the callback. When their 7-day free trial ends, your $1,000 is sent the following Friday.</small></div>`;
+  else action=`<div class="done ${p.color}">${esc(p.label)}</div>`;
+  $("#dbody").innerHTML=`<a class="call" href="tel:${esc(String(p.phone).replace(/[^\d+]/g,""))}">📞 Call ${esc(fmtPhone(p.phone))}</a>
+   <div class="meta">${addr?`<div>${esc(addr)}</div>`:""}${p.website?`<div><a href="${esc(p.website)}" target="_blank" rel="noopener noreferrer">Website</a></div>`:""}<div>${esc(p.trade||"")}</div></div>
+   ${action}<p class="err" id="derr" role="alert"></p>`;
+  const lead=$("#b-lead"),no=$("#b-nolead");
+  if(lead)lead.onclick=()=>record(id,"lead");if(no)no.onclick=()=>record(id,"no_lead");
+  const n=nextTodo(id);$("#dnext").textContent=n?"Next":"Close";$("#dnext").onclick=()=>{n?open(n.id):close();};
+  const d=$("#drawer");d.hidden=false;$("#scrim").classList.add("on");requestAnimationFrame(()=>d.classList.add("on"));
+}
+function close(){CUR=null;$("#drawer").classList.remove("on");$("#scrim").classList.remove("on");setTimeout(()=>{if(!CUR)$("#drawer").hidden=true;},320);paint();}
+$("#dclose").onclick=close;$("#scrim").onclick=close;document.addEventListener("keydown",e=>{if(e.key==="Escape"&&CUR)close();});
+async function record(id,result){
+  if(BUSY)return;BUSY=true;document.querySelectorAll(".result button").forEach(b=>b.disabled=true);
+  try{DATA=await api({action:"result",k:K,id,result});timeHint();paint();open(id);}
+  catch(e){const el=$("#derr");if(el)el.textContent=e.message;document.querySelectorAll(".result button").forEach(b=>b.disabled=false);}
+  finally{BUSY=false;}
+}
+setInterval(()=>{if(DATA&&!CUR){timeHint();paint();}},60000);
+document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{FILTER=c.dataset.f;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===c));paint();});
+
+(async()=>{
+  if(!K){showGate();return;}
+  try{DATA=await api({action:"load",k:K});$("#gate").hidden=true;$("#board").hidden=false;timeHint();paint();}
+  catch(e){if(e.code==="bad_link"){try{localStorage.removeItem("stellar-partner-dash")}catch(_){}showGate(e.message);}else $("#loaderr").textContent=e.message;}
+})();
+</script>
+</body>
+</html>
