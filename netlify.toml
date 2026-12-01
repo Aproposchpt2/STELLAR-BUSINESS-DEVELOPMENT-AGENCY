@@ -43,6 +43,32 @@
   to = "/terms.html"
   status = 200
 
+# Marketing Partner training (copy of sales.stellaruc.com/training). Its sign-up, referral and
+# dashboard calls are proxied to the sales site so everything lands in one place.
+[[redirects]]
+  from = "/api/partner-signup"
+  to = "https://sales.stellaruc.com/api/partner-signup"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/partner-referral"
+  to = "https://sales.stellaruc.com/api/partner-referral"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/partner-my-referrals"
+  to = "https://sales.stellaruc.com/api/partner-my-referrals"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/partner-dashboard"
+  to = "https://sales.stellaruc.com/api/partner-dashboard"
+  status = 200
+  force = true
+
 [[headers]]
   for = "/*"
   [headers.values]
