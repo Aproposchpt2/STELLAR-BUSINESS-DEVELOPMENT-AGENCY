@@ -69,6 +69,14 @@
   status = 200
   force = true
 
+# The Stellar Blog (static export of stellaruc.com/blog). Likes, views, shares and comments
+# are proxied to the stellaruc.com engagement API so all counts stay in one place.
+[[redirects]]
+  from = "/api/blog/*"
+  to = "https://stellaruc.com/api/blog/:splat"
+  status = 200
+  force = true
+
 [[headers]]
   for = "/*"
   [headers.values]
